@@ -1,0 +1,11916 @@
+	section	.text,"ax",@progbits
+	assume	adl = 1
+	section	.text,"ax",@progbits
+	public	_catalog_view_equations
+_catalog_view_equations:
+	ld	hl, -1200
+	call	__frameset
+	ld	iy, _.str
+	ld	bc, _equation_categories
+	ld	de, 6
+	ld	(ix - 3), bc
+	ld	bc, -594
+	lea	hl, ix
+	add	hl, bc
+	push	ix
+	ld	bc, -1200
+	add	ix, bc
+	ld	(ix), hl
+	pop	ix
+	ld	bc, -1182
+	lea	hl, ix
+	add	hl, bc
+	push	ix
+	ld	bc, -1194
+	add	ix, bc
+	ld	(ix), hl
+	pop	ix
+	ld	bc, (ix - 3)
+BB0_1:
+	push	de
+	push	bc
+	push	iy
+	call	_ui_select_from_items
+	push	hl
+	pop	de
+	pop	hl
+	pop	hl
+	pop	hl
+	push	de
+	pop	hl
+	ld	bc, 0
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	jp	m, BB0_12
+	ex	de, hl
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _equation_categories
+	add	hl, de
+	ld	hl, (hl)
+	ld	de, -1191
+	lea	iy, ix
+	add	iy, de
+	ld	(iy), hl
+	ld	hl, _equation_table
+	push	ix
+	ld	de, -1188
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	or	a, a
+	sbc	hl, hl
+	push	hl
+	pop	de
+	ld	(ix - 3), bc
+	push	ix
+	ld	bc, -1185
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+	ld	bc, (ix - 3)
+BB0_3:
+	push	hl
+	pop	bc
+	ld	de, 121
+	or	a, a
+	sbc	hl, de
+	jp	z, BB0_8
+	ld	de, -1197
+	lea	hl, ix
+	add	hl, de
+	ld	(hl), bc
+	ld	bc, -1188
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	ld	hl, (hl)
+	push	ix
+	ld	bc, -1191
+	add	ix, bc
+	ld	de, (ix)
+	pop	ix
+	push	de
+	push	hl
+	call	_strcmp
+	pop	de
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB0_7
+	ld	bc, -1185
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	ld	de, 196
+	or	a, a
+	sbc	hl, de
+	jr	nc, BB0_7
+	ld	de, -1185
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	ld	(ix - 3), bc
+	ld	bc, -1200
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	add	hl, de
+	ld	bc, (ix - 3)
+	ld	(ix - 3), de
+	push	ix
+	ld	de, -1197
+	add	ix, de
+	ld	bc, (ix)
+	pop	ix
+	ld	(hl), bc
+	ld	de, -1188
+	lea	hl, ix
+	add	hl, de
+	ld	iy, (hl)
+	ld	bc, (iy + 3)
+	ld	de, -1194
+	lea	iy, ix
+	add	iy, de
+	ld	hl, (iy)
+	ld	de, (ix - 3)
+	add	hl, de
+	ld	(hl), bc
+	ld	bc, -1185
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	inc	hl
+	push	ix
+	add	ix, bc
+	ld	(ix), hl
+	pop	ix
+BB0_7:
+	ld	bc, -1197
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	inc	hl
+	ld	bc, -1188
+	lea	iy, ix
+	add	iy, bc
+	ld	iy, (iy)
+	lea	iy, iy + 9
+	push	ix
+	add	ix, bc
+	ld	(ix), iy
+	pop	ix
+	jp	BB0_3
+BB0_8:
+	ld	bc, -1185
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB0_10
+	call	_ui_clear
+	ld	hl, _.str.1
+	push	hl
+	call	_ui_println
+	pop	hl
+	call	_ui_wait_for_key
+	ld	iy, _.str
+	ld	bc, _equation_categories
+	ld	de, 6
+	jp	BB0_1
+BB0_10:
+	ld	bc, -1185
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	bc, -1194
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	bc, -1191
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_select_from_items
+	pop	de
+	pop	de
+	pop	de
+	ld	bc, -1188
+	lea	iy, ix
+	add	iy, bc
+	ld	(iy), hl
+	ld	de, 0
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	ld	iy, _.str
+	ld	bc, _equation_categories
+	ld	de, 6
+	jp	m, BB0_1
+	ld	de, -1188
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	ld	(ix - 3), bc
+	ld	bc, -1200
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	add	hl, de
+	ld	hl, (hl)
+	ld	bc, (ix - 3)
+	ld	bc, 9
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _equation_table
+	add	hl, de
+	push	ix
+	ld	de, -1188
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	call	_ui_clear
+	ld	hl, _.str.1.305
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.250
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	bc, -1188
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	ld	hl, (hl)
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	bc, -1188
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	ld	hl, (iy + 3)
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	bc, -1188
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	ld	hl, (iy + 6)
+	push	hl
+	call	_ui_println
+	pop	hl
+	call	_ui_wait_for_key
+	jp	BB0_10
+BB0_12:
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_catalog_view_constants
+_catalog_view_constants:
+	ld	hl, -1203
+	call	__frameset
+	ld	iy, _.str.2
+	ld	de, _constant_categories
+	ld	bc, 3
+	ld	(ix - 3), bc
+	ld	bc, -594
+	lea	hl, ix
+	add	hl, bc
+	push	ix
+	ld	bc, -1200
+	add	ix, bc
+	ld	(ix), hl
+	pop	ix
+	ld	bc, -1182
+	lea	hl, ix
+	add	hl, bc
+	push	ix
+	ld	bc, -1194
+	add	ix, bc
+	ld	(ix), hl
+	pop	ix
+	ld	bc, (ix - 3)
+BB1_1:
+	push	bc
+	push	de
+	push	iy
+	call	_ui_select_from_items
+	push	hl
+	pop	de
+	pop	hl
+	pop	hl
+	pop	hl
+	push	de
+	pop	hl
+	ld	bc, 0
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	jp	m, BB1_14
+	ex	de, hl
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _constant_categories
+	add	hl, de
+	ld	hl, (hl)
+	ld	de, -1191
+	lea	iy, ix
+	add	iy, de
+	ld	(iy), hl
+	ld	hl, _constant_table
+	push	ix
+	ld	de, -1185
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	ld	iy, 0
+	lea	hl, iy
+BB1_3:
+	push	hl
+	pop	bc
+	ld	de, 25
+	or	a, a
+	sbc	hl, de
+	ld	de, -1188
+	lea	hl, ix
+	push	af
+	add	hl, de
+	pop	af
+	ld	(hl), iy
+	jp	z, BB1_10
+	ld	de, -1197
+	lea	hl, ix
+	add	hl, de
+	ld	(hl), bc
+	ld	bc, -1185
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	ld	hl, (hl)
+	push	ix
+	ld	bc, -1191
+	add	ix, bc
+	ld	de, (ix)
+	pop	ix
+	push	de
+	push	hl
+	call	_strcmp
+	pop	de
+	pop	de
+	ld	bc, -1188
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB1_7
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	lea	hl, iy
+	ld	de, 196
+	or	a, a
+	sbc	hl, de
+	ld	bc, 3
+	jr	nc, BB1_8
+	lea	hl, iy
+	call	__imulu
+	push	hl
+	pop	de
+	ld	(ix - 3), bc
+	push	ix
+	ld	bc, -1203
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+	push	ix
+	ld	bc, -1200
+	add	ix, bc
+	ld	hl, (ix)
+	pop	ix
+	add	hl, de
+	ld	bc, (ix - 3)
+	push	ix
+	ld	de, -1197
+	add	ix, de
+	ld	bc, (ix)
+	pop	ix
+	ld	(hl), bc
+	lea	de, iy
+	ld	bc, -1185
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	ld	iy, (iy + 3)
+	push	ix
+	ld	bc, -1194
+	add	ix, bc
+	ld	hl, (ix)
+	pop	ix
+	ld	(ix - 3), de
+	push	ix
+	ld	de, -1203
+	add	ix, de
+	ld	bc, (ix)
+	pop	ix
+	add	hl, bc
+	ld	(hl), iy
+	ld	de, (ix - 3)
+	inc	de
+	jr	BB1_9
+BB1_7:
+	lea	hl, ix
+	add	hl, bc
+	ld	de, (hl)
+	jr	BB1_9
+BB1_8:
+	lea	de, iy
+BB1_9:
+	ld	bc, -1197
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	inc	hl
+	ld	bc, -1185
+	lea	iy, ix
+	add	iy, bc
+	ld	iy, (iy)
+	lea	iy, iy + 9
+	push	ix
+	add	ix, bc
+	ld	(ix), iy
+	pop	ix
+	push	de
+	pop	iy
+	jp	BB1_3
+BB1_10:
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB1_12
+	call	_ui_clear
+	ld	hl, _.str.3
+	push	hl
+	call	_ui_println
+	pop	hl
+	call	_ui_wait_for_key
+	ld	iy, _.str.2
+	ld	bc, _constant_categories
+	push	bc
+	pop	de
+	ld	bc, 3
+	jp	BB1_1
+BB1_12:
+	push	iy
+	ld	bc, -1194
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	bc, -1191
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_select_from_items
+	pop	de
+	pop	de
+	pop	de
+	ld	bc, -1185
+	lea	iy, ix
+	add	iy, bc
+	ld	(iy), hl
+	ld	de, 0
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	ld	iy, _.str.2
+	ld	bc, _constant_categories
+	push	bc
+	pop	de
+	ld	bc, 3
+	jp	m, BB1_1
+	ld	de, -1185
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	call	__imulu
+	push	hl
+	pop	de
+	ld	(ix - 3), bc
+	ld	bc, -1200
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	add	hl, de
+	ld	hl, (hl)
+	ld	bc, (ix - 3)
+	ld	bc, 9
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _constant_table
+	add	hl, de
+	push	ix
+	ld	de, -1185
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	call	_ui_clear
+	ld	hl, _.str.2.306
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.303
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	bc, -1185
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	ld	hl, (hl)
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	bc, -1185
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	ld	hl, (iy + 3)
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	bc, -1185
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	ld	hl, (iy + 6)
+	push	hl
+	call	_ui_println
+	pop	hl
+	call	_ui_wait_for_key
+	ld	bc, -1188
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	jp	BB1_12
+BB1_14:
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_main
+_main:
+	ld	iy, _.str.6.1
+BB2_1:
+	ld	bc, _main.main_menu
+	ld	hl, 6
+BB2_2:
+	push	hl
+	push	bc
+	push	iy
+	call	_ui_select_from_items
+	push	hl
+	pop	de
+	pop	hl
+	pop	hl
+	pop	hl
+	push	de
+	pop	hl
+	ld	bc, 0
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	jp	m, BB2_12
+	push	de
+	pop	hl
+	ld	bc, 5
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB2_12
+	push	de
+	pop	hl
+	ld	bc, 5
+	or	a, a
+	sbc	hl, bc
+	ld	hl, _.str.6.1
+	push	hl
+	pop	iy
+	ld	bc, _main.main_menu
+	ld	hl, 6
+	jr	nc, BB2_2
+	ld	hl, JTI2_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB2_6:
+	call	_solver_run
+	jr	BB2_11
+BB2_7:
+	call	_catalog_view_equations
+	jr	BB2_11
+BB2_8:
+	call	_catalog_view_constants
+	jr	BB2_11
+BB2_9:
+	call	_ui_symbol_debug_viewer
+	jr	BB2_11
+BB2_10:
+	call	_ui_clear
+	ld	hl, _.str.7.2
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.8.3
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.9.4
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.10.5
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.11.6
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.12.7
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.13.8
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.14.9
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.15.10
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.16.11
+	push	hl
+	call	_ui_println
+	pop	hl
+	call	_ui_wait_for_key
+BB2_11:
+	ld	hl, _.str.6.1
+	push	hl
+	pop	iy
+	jp	BB2_1
+BB2_12:
+	or	a, a
+	sbc	hl, hl
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI2_0
+JTI2_0:
+	dl	BB2_6
+	dl	BB2_7
+	dl	BB2_8
+	dl	BB2_9
+	dl	BB2_10
+
+	section	.text,"ax",@progbits
+	public	_solver_run
+_solver_run:
+	ld	hl, -1081
+	call	__frameset
+	ld	bc, -262
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, _solver_categories
+	lea	de, ix - 102
+	push	ix
+	ld	bc, -1066
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+	lea	de, iy + 40
+	push	ix
+	ld	bc, -1060
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+	lea	de, iy + 25
+	push	ix
+	ld	bc, -1048
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+	push	ix
+	ld	bc, -1045
+	add	ix, bc
+	ld	(ix), iy
+	pop	ix
+	lea	de, iy + 5
+	ld	bc, -1054
+	lea	iy, ix
+	add	iy, bc
+	ld	(iy), de
+	push	ix
+	ld	bc, -646
+	add	ix, bc
+	lea	de, ix
+	pop	ix
+	push	ix
+	ld	bc, -1042
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+	push	ix
+	ld	bc, -1030
+	add	ix, bc
+	lea	de, ix
+	pop	ix
+	push	ix
+	ld	bc, -1057
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+BB3_1:
+	ld	de, 6
+	push	de
+	push	hl
+	ld	hl, _.str.312
+	push	hl
+	call	_ui_select_from_items
+	push	hl
+	pop	de
+	pop	hl
+	pop	hl
+	pop	hl
+	push	de
+	pop	hl
+	ld	bc, 0
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	jp	m, BB3_30
+	ex	de, hl
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _solver_categories
+	add	hl, de
+	ld	hl, (hl)
+	ld	de, -1039
+	lea	iy, ix
+	add	iy, de
+	ld	(iy), hl
+	ld	hl, _solver_table
+	push	ix
+	ld	de, -1033
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	ld	bc, 0
+	push	bc
+	pop	iy
+BB3_3:
+	push	bc
+	pop	hl
+	ld	de, 62
+	or	a, a
+	sbc	hl, de
+	ld	de, -1036
+	lea	hl, ix
+	push	af
+	add	hl, de
+	pop	af
+	ld	(hl), iy
+	jp	z, BB3_11
+	ld	de, -1051
+	lea	hl, ix
+	add	hl, de
+	ld	(hl), bc
+	ld	bc, -1033
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	ld	hl, (hl)
+	push	ix
+	ld	bc, -1039
+	add	ix, bc
+	ld	de, (ix)
+	pop	ix
+	push	de
+	push	hl
+	call	_strcmp
+	pop	de
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB3_7
+	ld	de, -1036
+	lea	hl, ix
+	add	hl, de
+	ld	bc, (hl)
+	push	bc
+	pop	hl
+	ld	de, 128
+	or	a, a
+	sbc	hl, de
+	jr	nc, BB3_8
+	push	bc
+	pop	de
+	ld	bc, -1033
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	ld	iy, (iy + 3)
+	push	de
+	pop	hl
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	bc
+	ld	(ix - 3), de
+	push	ix
+	ld	de, -1042
+	add	ix, de
+	ld	hl, (ix)
+	pop	ix
+	add	hl, bc
+	ld	(hl), iy
+	ld	de, -1057
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	add	hl, bc
+	ld	de, -1051
+	lea	iy, ix
+	add	iy, de
+	ld	bc, (iy)
+	ld	(hl), bc
+	ld	de, (ix - 3)
+	inc	de
+	jr	BB3_10
+BB3_7:
+	ld	bc, -1036
+	lea	hl, ix
+	add	hl, bc
+	ld	de, (hl)
+	ld	(ix - 3), de
+	ld	de, -1051
+	lea	iy, ix
+	add	iy, de
+	ld	bc, (iy)
+	jr	BB3_9
+BB3_8:
+	push	bc
+	pop	de
+	ld	(ix - 3), de
+	ld	de, -1051
+	lea	hl, ix
+	add	hl, de
+	ld	bc, (hl)
+BB3_9:
+	ld	de, (ix - 3)
+BB3_10:
+	inc	bc
+	ld	(ix - 3), bc
+	ld	bc, -1033
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	lea	iy, iy + 28
+	push	ix
+	add	ix, bc
+	ld	(ix), iy
+	pop	ix
+	push	de
+	pop	iy
+	ld	bc, (ix - 3)
+	jp	BB3_3
+BB3_11:
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB3_13
+	call	_ui_clear
+	ld	hl, _.str.1.313
+	push	hl
+	call	_ui_println
+	pop	hl
+	call	_ui_wait_for_key
+	ld	hl, _solver_categories
+	jp	BB3_1
+BB3_13:
+	push	iy
+	ld	bc, -1042
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	bc, -1039
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_select_from_items
+	push	hl
+	pop	de
+	pop	hl
+	pop	hl
+	pop	hl
+	push	de
+	pop	hl
+	ld	bc, 0
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	ld	hl, _solver_categories
+	jp	m, BB3_1
+	ex	de, hl
+	ld	de, 3
+	push	de
+	pop	bc
+	call	__imulu
+	push	hl
+	pop	de
+	ld	(ix - 3), bc
+	ld	bc, -1057
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	add	hl, de
+	ld	hl, (hl)
+	push	ix
+	ld	de, -1033
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	ld	de, -1045
+	lea	hl, ix
+	add	hl, de
+	ld	iy, (hl)
+	ld	(iy + 5), 0
+	ld	bc, (ix - 3)
+	push	ix
+	ld	de, -1054
+	add	ix, de
+	ld	bc, (ix)
+	pop	ix
+	push	bc
+	pop	hl
+	inc	hl
+	ex	de, hl
+	push	bc
+	pop	hl
+	ld	bc, 19
+	ldir
+	ld	(iy + 4), 0
+	call	_ui_clear
+	ld	bc, -1033
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	ld	de, 28
+	push	de
+	pop	bc
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _solver_table
+	push	hl
+	pop	iy
+	add	iy, de
+	ld	de, -1051
+	lea	hl, ix
+	add	hl, de
+	ld	(hl), iy
+	ld	hl, (iy + 3)
+	ld	de, -1081
+	lea	iy, ix
+	add	iy, de
+	ld	(iy), hl
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	bc, -1051
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	ld	hl, (iy + 6)
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.209.314
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	de, 0
+	ld	bc, -1051
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	ld	e, (iy + 9)
+	ld	bc, -1033
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	ld	bc, 28
+	call	__imulu
+	push	hl
+	pop	bc
+	ld	hl, _solver_table+10
+	add	hl, bc
+	push	ix
+	ld	bc, -1072
+	add	ix, bc
+	ld	(ix), hl
+	pop	ix
+	ld	bc, -1069
+	lea	hl, ix
+	add	hl, bc
+	ld	(hl), de
+	ex	de, hl
+	ld	bc, 3
+	call	__imulu
+	push	ix
+	ld	de, -1063
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	ld	bc, 0
+	push	ix
+	ld	de, -1060
+	add	ix, de
+	ld	hl, (ix)
+	pop	ix
+	push	ix
+	ld	de, -1051
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+BB3_15:
+	ld	de, -1063
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	push	bc
+	pop	de
+	or	a, a
+	sbc	hl, de
+	jp	z, BB3_17
+	ld	de, -1075
+	lea	hl, ix
+	add	hl, de
+	ld	(hl), bc
+	ld	de, -1078
+	lea	iy, ix
+	add	iy, de
+	ld	(iy), bc
+	push	ix
+	ld	de, -1072
+	add	ix, de
+	ld	hl, (ix)
+	pop	ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	hl, _.str.210.315
+	push	hl
+	ld	hl, 24
+	push	hl
+	ld	bc, -1051
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	bc, -1048
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	ld	bc, -1078
+	lea	iy, ix
+	add	iy, bc
+	ld	de, (iy)
+	add	hl, de
+	push	ix
+	ld	bc, -1051
+	add	ix, bc
+	ld	iy, (ix)
+	pop	ix
+	ld	(hl), iy
+	lea	iy, iy + 24
+	lea	hl, ix
+	add	hl, bc
+	ld	(hl), iy
+	ld	de, 3
+	ld	bc, -1075
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	add	hl, de
+	push	hl
+	pop	bc
+	jp	BB3_15
+BB3_17:
+	ld	bc, -1069
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	bc, -1048
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	hl, _.str.211.316
+	push	hl
+	call	_ui_select_from_items
+	push	hl
+	pop	bc
+	pop	hl
+	pop	hl
+	pop	hl
+	push	bc
+	pop	hl
+	ld	de, 0
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	jp	m, BB3_29
+	ld	de, -1033
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	ld	iy, 28
+	push	ix
+	ld	de, -1051
+	add	ix, de
+	ld	(ix), bc
+	pop	ix
+	lea	bc, iy
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _solver_table+10
+	add	hl, de
+	push	ix
+	ld	de, -1072
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	ld	de, -1069
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	ld	c, 2
+	call	__ishl
+	push	hl
+	pop	de
+	ld	(ix - 3), de
+	push	ix
+	ld	de, -1051
+	add	ix, de
+	ld	hl, (ix)
+	pop	ix
+	push	ix
+	ld	de, -1063
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	ld	bc, 0
+	ld	de, (ix - 3)
+	ld	(ix - 3), bc
+	ld	bc, -1075
+	lea	hl, ix
+	add	hl, bc
+	ld	(hl), de
+BB3_19:
+	ld	bc, (ix - 3)
+	ex	de, hl
+	push	ix
+	ld	de, -1069
+	add	ix, de
+	ld	(ix), bc
+	pop	ix
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB3_23
+	ld	bc, -1063
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB3_22
+	ld	bc, -1072
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	ld	hl, (hl)
+	push	hl
+	ld	hl, _.str.212.317
+	push	hl
+	ld	hl, 96
+	push	hl
+	ld	bc, -1066
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	bc, -1045
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	pea	iy + 4
+	ld	bc, -1066
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	push	hl
+	call	_ui_prompt_double
+	pop	bc
+	pop	bc
+	ld	(ix - 3), de
+	ld	de, -1069
+	lea	iy, ix
+	add	iy, de
+	ld	bc, (iy)
+	push	ix
+	ld	de, -1054
+	add	ix, de
+	ld	iy, (ix)
+	pop	ix
+	add	iy, bc
+	ld	(iy), hl
+	ld	de, (ix - 3)
+	ld	(iy + 3), e
+	ld	bc, -1045
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	bit	0, (iy + 4)
+	jp	nz, BB3_29
+BB3_22:
+	ld	bc, -1072
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	lea	iy, iy + 3
+	push	ix
+	add	ix, bc
+	ld	(ix), iy
+	pop	ix
+	ld	de, 4
+	ld	bc, -1069
+	lea	iy, ix
+	add	iy, bc
+	ld	hl, (iy)
+	add	hl, de
+	push	hl
+	pop	bc
+	ld	de, -1063
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	dec	hl
+	push	ix
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	ld	iy, 28
+	ld	(ix - 3), bc
+	ld	bc, -1075
+	lea	hl, ix
+	add	hl, bc
+	ld	de, (hl)
+	jp	BB3_19
+BB3_23:
+	ld	de, -1033
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	lea	bc, iy
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _solver_table
+	push	hl
+	pop	iy
+	add	iy, de
+	ld	hl, (iy + 25)
+	ld	(ix - 3), bc
+	ld	bc, -1045
+	lea	iy, ix
+	add	iy, bc
+	ld	de, (iy)
+	push	de
+	push	ix
+	ld	bc, -1054
+	add	ix, bc
+	ld	de, (ix)
+	pop	ix
+	push	de
+	push	ix
+	ld	bc, -1051
+	add	ix, bc
+	ld	de, (ix)
+	pop	ix
+	push	de
+	ld	bc, (ix - 3)
+	call	__indcallhl
+	ld	bc, -1063
+	lea	hl, ix
+	add	hl, bc
+	ld	(hl), a
+	pop	hl
+	pop	hl
+	pop	hl
+	call	_ui_clear
+	ld	bc, -1063
+	lea	hl, ix
+	add	hl, bc
+	bit	0, (hl)
+	jp	z, BB3_26
+	ld	bc, -1081
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	de, -1033
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	ld	bc, 28
+	call	__imulu
+	push	hl
+	pop	de
+	ld	iy, _solver_table
+	add	iy, de
+	push	ix
+	ld	de, -1051
+	add	ix, de
+	ld	hl, (ix)
+	pop	ix
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	add	iy, de
+	ld	bc, (iy + 10)
+	ld	de, -1033
+	lea	iy, ix
+	add	iy, de
+	ld	(iy), bc
+	push	ix
+	ld	de, -1045
+	add	ix, de
+	ld	iy, (ix)
+	pop	ix
+	ld	hl, (iy)
+	ld	e, (iy + 3)
+	push	de
+	push	hl
+	push	bc
+	ld	hl, _.str.215.319
+	push	hl
+	ld	hl, 96
+	push	hl
+	ld	bc, -1066
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	bc, -1066
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.16.534
+	push	hl
+	ld	bc, -1033
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_strstr
+	pop	de
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB3_28
+	ld	de, -1045
+	lea	hl, ix
+	add	hl, de
+	ld	iy, (hl)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, 3407872
+	ld	e, 67
+	call	__fmul
+	ld	hl, 4788187
+	ld	e, 64
+	call	__fdiv
+	ld	l, a
+	push	hl
+	push	bc
+	ld	hl, _.str.216.321
+	push	hl
+	ld	hl, 96
+	push	hl
+	ld	bc, -1066
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	bc, -1066
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	jr	BB3_27
+BB3_26:
+	ld	hl, _.str.213.318
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, _.str.214.322
+BB3_27:
+	push	hl
+	call	_ui_println
+	pop	hl
+BB3_28:
+	call	_ui_wait_for_key
+BB3_29:
+	ld	bc, -1036
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	jp	BB3_13
+BB3_30:
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_rectangle_area
+_solve_rectangle_area:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	bc, -8388608
+	push	de
+	ld	de, 63
+	push	de
+	push	bc
+	push	hl
+	ld	l, a
+	push	hl
+	call	_solve_scaled_product3
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_triangle_area
+_solve_triangle_area:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	bc, 0
+	push	de
+	ld	de, 63
+	push	de
+	push	bc
+	push	hl
+	ld	l, a
+	push	hl
+	call	_solve_scaled_product3
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_circle_area
+_solve_circle_area:
+	call	__frameset0
+	ld	c, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	d, 0
+	ld	hl, 4788187
+	ld	e, 64
+	ld	a, c
+	or	a, a
+	jr	nz, BB6_2
+	lea	bc, iy
+	ld	hl, (iy + 4)
+	ld	d, (iy + 7)
+	push	hl
+	pop	iy
+	lea	bc, iy
+	ld	a, d
+	ld	hl, 4788187
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	call	__fmul
+	jr	BB6_5
+BB6_2:
+	ld	a, c
+	cp	a, 1
+	jr	nz, BB6_6
+	ld	bc, (ix + 9)
+	push	bc
+	pop	iy
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	call	__fdiv
+	push	bc
+	pop	hl
+	ld	iyl, a
+	ld	e, iyl
+	ld	bc, 0
+	ld	a, d
+	call	__fcmp
+	jp	m, BB6_6
+	push	iy
+	push	hl
+	call	_sqrt
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+BB6_5:
+	ld	iy, (ix + 12)
+	ld	d, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB6_6:
+	ld	a, d
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_circle_circumference
+_solve_circle_circumference:
+	call	__frameset0
+	ld	c, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	hl, -3600421
+	ld	e, 64
+	ld	d, 0
+	ld	a, c
+	or	a, a
+	jr	nz, BB7_2
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	call	__fmul
+	jr	BB7_4
+BB7_2:
+	ld	a, c
+	cp	a, 1
+	jr	nz, BB7_5
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	call	__fdiv
+BB7_4:
+	ld	iy, (ix + 12)
+	ld	d, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB7_5:
+	ld	a, d
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_cylinder_volume
+_solve_cylinder_volume:
+	ld	hl, -6
+	call	__frameset
+	ld	c, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	b, 0
+	ld	hl, 4788187
+	ld	e, 64
+	ld	a, c
+	or	a, a
+	jr	nz, BB8_4
+	lea	bc, iy
+	ld	hl, (iy + 4)
+	ld	d, (iy + 7)
+	push	hl
+	pop	iy
+	lea	bc, iy
+	ld	a, d
+	ld	hl, 4788187
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	call	__fmul
+BB8_2:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	b, l
+	ld	(iy + 3), a
+BB8_3:
+	ld	a, b
+	ld	sp, ix
+	pop	ix
+	ret
+BB8_4:
+	ld	a, c
+	cp	a, 1
+	jr	nz, BB8_7
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	p, BB8_10
+	ld	b, 0
+	jr	BB8_3
+BB8_7:
+	ld	a, c
+	cp	a, 2
+	jr	nz, BB8_3
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	iy, (ix + 9)
+	ld	d, (iy + 7)
+	push	bc
+	pop	iy
+	ld	a, d
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	b, 0
+	jp	m, BB8_3
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+	jp	BB8_2
+BB8_10:
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, 0
+	xor	a, a
+	call	__fcmp
+	ld	b, a
+	jp	m, BB8_3
+	push	de
+	push	hl
+	call	_sqrt
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	jp	BB8_2
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_sphere_volume
+_solve_sphere_volume:
+	ld	hl, -6
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	bc, (ix + 9)
+	ld	d, 0
+	ld	e, 64
+	ld	a, l
+	or	a, a
+	jr	nz, BB9_2
+	push	bc
+	pop	iy
+	ld	hl, (iy + 4)
+	ld	d, (iy + 7)
+	push	hl
+	pop	iy
+	lea	bc, iy
+	ld	a, d
+	ld	hl, -7992686
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	ld	d, 1
+	call	__fmul
+	ld	iy, (ix + 12)
+	ld	(iy), bc
+	ld	(iy + 3), a
+	jp	BB9_8
+BB9_2:
+	ld	a, l
+	cp	a, 1
+	jp	nz, BB9_8
+	ld	hl, 4194304
+	push	bc
+	pop	iy
+	ld	d, 65
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	call	__fmul
+	ld	hl, 4788187
+	ld	iy, 0
+	ld	e, d
+	call	__fdiv
+	ld	e, a
+	ld	(ix - 6), bc
+	push	bc
+	pop	hl
+	ld	(ix - 3), de
+	lea	bc, iy
+	xor	a, a
+	call	__fcmp
+	jp	m, BB9_5
+	ld	hl, -5592405
+	ld	de, 62
+	push	de
+	push	hl
+	ld	hl, (ix - 3)
+	push	hl
+	ld	hl, (ix - 6)
+	push	hl
+	call	_pow
+	ld	d, 0
+	ld	a, d
+	pop	bc
+	pop	bc
+	pop	bc
+	pop	bc
+	ld	bc, (ix + 12)
+	push	bc
+	pop	iy
+	ld	(iy), hl
+	ld	(iy + 3), e
+	ld	iy, 0
+BB9_5:
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	lea	bc, iy
+	call	__fcmp
+	jp	p, BB9_7
+	ld	d, 0
+	jr	BB9_8
+BB9_7:
+	ld	d, -1
+BB9_8:
+	ld	a, d
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_right_triangle
+_solve_right_triangle:
+	ld	hl, -6
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	a, l
+	or	a, a
+	jr	nz, BB10_2
+	ld	hl, (iy + 8)
+	ld	(ix - 3), hl
+	ld	a, (iy + 11)
+	ld	(ix - 6), a
+	ld	hl, (iy + 4)
+	ld	e, (iy + 7)
+	jr	BB10_4
+BB10_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB10_5
+	ld	hl, (iy + 8)
+	ld	(ix - 3), hl
+	ld	a, (iy + 11)
+	ld	(ix - 6), a
+	ld	hl, (iy)
+	ld	e, (iy + 3)
+BB10_4:
+	push	hl
+	pop	bc
+	ld	a, e
+	call	__fneg
+	push	bc
+	pop	iy
+	ld	d, a
+	push	hl
+	pop	bc
+	ld	a, e
+	lea	hl, iy
+	ld	e, d
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	d, a
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	push	bc
+	pop	hl
+	ld	e, a
+	call	__fmul
+	lea	hl, iy
+	ld	e, d
+	call	__fadd
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, 0
+	xor	a, a
+	ld	(ix - 3), a
+	call	__fcmp
+	jp	p, BB10_7
+	jr	BB10_8
+BB10_5:
+	ld	a, l
+	cp	a, 2
+	ld	a, 0
+	ld	(ix - 3), a
+	jr	nz, BB10_8
+	ld	hl, (iy)
+	ld	(ix - 6), hl
+	ld	d, (iy + 3)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	push	bc
+	pop	hl
+	ld	e, a
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	(ix - 3), a
+	ld	bc, (ix - 6)
+	ld	a, d
+	push	bc
+	pop	hl
+	ld	e, d
+	call	__fmul
+	lea	hl, iy
+	ld	e, (ix - 3)
+	call	__fadd
+	push	bc
+	pop	hl
+	ld	e, a
+BB10_7:
+	ld	a, 1
+	ld	(ix - 3), a
+	push	de
+	push	hl
+	call	_sqrt
+	pop	bc
+	pop	bc
+	ld	iy, (ix + 12)
+	ld	(iy), hl
+	ld	(iy + 3), e
+BB10_8:
+	ld	a, (ix - 3)
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_velocity_linear
+_solve_velocity_linear:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	(ix + 6), a
+	ld	(ix + 9), hl
+	ld	(ix + 12), de
+	pop	ix
+	jp	_solve_affine_mul4
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_velocity_squared
+_solve_velocity_squared:
+	ld	hl, -10
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	bc, 0
+	ld	iyl, b
+	cp	a, 4
+	jp	nc, BB12_11
+	ld	iyl, 64
+	push	bc
+	pop	de
+	ld	e, a
+	ld	hl, JTI12_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB12_2:
+	ld	e, iyl
+	ld	iy, (ix + 9)
+	ld	hl, (iy + 4)
+	ld	(ix - 3), hl
+	ld	d, (iy + 7)
+	push	bc
+	pop	hl
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	call	__fmul
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	jp	BB12_8
+BB12_3:
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	de, (iy + 12)
+	ld	a, (iy + 15)
+	jr	BB12_5
+BB12_4:
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+BB12_5:
+	ld	(ix - 6), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	ld	iyl, 0
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB12_11
+	ld	iy, (ix + 9)
+	ld	hl, (iy)
+	ld	(ix - 9), hl
+	ld	a, (iy + 3)
+	ld	(ix - 10), a
+	ld	hl, (iy + 4)
+	ld	e, (iy + 7)
+	push	hl
+	pop	bc
+	ld	a, e
+	call	__fneg
+	push	bc
+	pop	iy
+	ld	d, a
+	push	hl
+	pop	bc
+	ld	a, e
+	lea	hl, iy
+	ld	e, d
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	d, a
+	ld	bc, (ix - 9)
+	ld	a, (ix - 10)
+	push	bc
+	pop	hl
+	ld	e, a
+	call	__fmul
+	lea	hl, iy
+	ld	e, d
+	call	__fadd
+	push	bc
+	pop	iy
+	ld	d, a
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	or	a, a
+	sbc	hl, hl
+	ld	e, 64
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	call	__fdiv
+	jr	BB12_10
+BB12_7:
+	ld	e, -64
+	ld	iy, (ix + 9)
+	ld	hl, (iy)
+	ld	(ix - 3), hl
+	ld	d, (iy + 3)
+	ld	bc, (iy + 8)
+	lea	hl, iy
+	ld	iy, (iy + 12)
+	ld	(ix - 6), iy
+	push	hl
+	pop	iy
+	ld	a, (iy + 15)
+	ld	(ix - 9), a
+	ld	a, (iy + 11)
+	or	a, a
+	sbc	hl, hl
+	call	__fmul
+	ld	hl, (ix - 6)
+	ld	e, (ix - 9)
+BB12_8:
+	call	__fmul
+	ld	(ix - 6), bc
+	ld	iyh, a
+	ld	bc, (ix - 3)
+	ld	a, d
+	push	bc
+	pop	hl
+	ld	iyl, 0
+	ld	e, d
+	call	__fmul
+	ld	hl, (ix - 6)
+	ld	e, iyh
+	call	__fadd
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, 0
+	ld	a, iyl
+	call	__fcmp
+	jp	m, BB12_11
+	push	de
+	push	hl
+	call	_sqrt
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+BB12_10:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+	ex	de, hl
+	ld	iyl, e
+	ex	de, hl
+BB12_11:
+	ld	a, iyl
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI12_0
+JTI12_0:
+	dl	BB12_2
+	dl	BB12_7
+	dl	BB12_3
+	dl	BB12_4
+
+	section	.text,"ax",@progbits
+	private	_solve_newton_second
+_solve_newton_second:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	bc, -8388608
+	push	de
+	ld	de, 63
+	push	de
+	push	bc
+	push	hl
+	ld	l, a
+	push	hl
+	call	_solve_scaled_product3
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_centripetal
+_solve_centripetal:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	a, l
+	or	a, a
+	jr	nz, BB14_2
+	ld	iy, (ix + 9)
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB14_7
+BB14_2:
+	ld	de, (ix + 9)
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB14_5
+	push	de
+	pop	iy
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, 0
+	xor	a, a
+	call	__fcmp
+	jp	m, BB14_11
+	push	de
+	push	hl
+	call	_sqrt
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	jr	BB14_9
+BB14_5:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB14_10
+	push	de
+	pop	iy
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB14_7:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	a, 0
+	jp	m, BB14_11
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	push	bc
+	pop	hl
+	ld	e, a
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+BB14_9:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+	ld	a, l
+	jr	BB14_11
+BB14_10:
+	xor	a, a
+BB14_11:
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_kinetic_energy
+_solve_kinetic_energy:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	de, (ix + 9)
+	ld	iyl, 0
+	ld	bc, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB15_2
+	push	bc
+	pop	hl
+	push	de
+	pop	iy
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	e, 63
+	call	__fmul
+	ld	hl, (iy + 8)
+	ld	e, (iy + 11)
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	d, a
+	push	hl
+	pop	bc
+	ld	a, e
+	lea	hl, iy
+	ld	e, d
+	call	__fmul
+	jp	BB15_10
+BB15_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB15_5
+	push	de
+	pop	iy
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	ld	iyl, 0
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB15_11
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	or	a, a
+	sbc	hl, hl
+	ld	e, 64
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	d, a
+	ld	bc, (ix - 3)
+	ld	a, (ix - 4)
+	push	bc
+	pop	hl
+	ld	e, a
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	call	__fdiv
+	jr	BB15_10
+BB15_5:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB15_11
+	push	de
+	pop	iy
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	p, BB15_8
+	ld	iyl, 0
+	jr	BB15_11
+BB15_8:
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	iy, 0
+	lea	hl, iy
+	ld	e, 64
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, iyl
+	call	__fcmp
+	jp	m, BB15_11
+	push	de
+	push	hl
+	call	_sqrt
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+BB15_10:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+	ex	de, hl
+	ld	iyl, e
+	ex	de, hl
+BB15_11:
+	ld	a, iyl
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_work
+_solve_work:
+	ld	hl, -6
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB16_11
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI16_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB16_2:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	(ix - 3), bc
+	ld	(ix - 6), a
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	push	de
+	push	hl
+	call	_cos
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	call	__fmul
+	jp	BB16_10
+BB16_3:
+	ld	hl, (iy + 4)
+	ld	(ix - 3), hl
+	ld	a, (iy + 7)
+	jp	BB16_8
+BB16_4:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB16_6
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+	ld	iyl, a
+	ld	(ix - 3), bc
+	push	bc
+	pop	hl
+	ld	e, iyl
+	ld	bc, -8388608
+	ld	a, -65
+	call	__fcmp
+	jp	p, BB16_12
+BB16_6:
+	ld	l, 0
+	jp	BB16_11
+BB16_7:
+	ld	hl, (iy + 8)
+	ld	(ix - 3), hl
+	ld	a, (iy + 11)
+BB16_8:
+	ld	(ix - 6), a
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	push	de
+	push	hl
+	call	_cos
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB16_11
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+BB16_10:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB16_11:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+BB16_12:
+	ld	e, 63
+	ld	hl, -8388608
+	ld	bc, (ix - 3)
+	ld	a, iyl
+	call	__fcmp
+	jp	m, BB16_11
+	push	iy
+	ld	hl, (ix - 3)
+	push	hl
+	call	_acos
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	jr	BB16_10
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI16_0
+JTI16_0:
+	dl	BB16_2
+	dl	BB16_7
+	dl	BB16_3
+	dl	BB16_4
+
+	section	.text,"ax",@progbits
+	private	_solve_momentum
+_solve_momentum:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	bc, -8388608
+	push	de
+	ld	de, 63
+	push	de
+	push	bc
+	push	hl
+	ld	l, a
+	push	hl
+	call	_solve_scaled_product3
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_density
+_solve_density:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB18_2
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB18_6
+BB18_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB18_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fmul
+	jr	BB18_8
+BB18_4:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB18_9
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB18_6:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB18_9
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+BB18_8:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB18_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_pressure
+_solve_pressure:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB19_2
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB19_6
+BB19_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB19_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fmul
+	jr	BB19_8
+BB19_4:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB19_9
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB19_6:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB19_9
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+BB19_8:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB19_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_fluid_pressure
+_solve_fluid_pressure:
+	ld	hl, -13
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 5
+	jp	nc, BB20_12
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI20_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB20_2:
+	ld	hl, (iy + 4)
+	ld	(ix - 3), hl
+	ld	d, (iy + 7)
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 11)
+	ld	e, (iy + 15)
+	call	__fmul
+	ld	hl, (iy + 16)
+	ld	e, (iy + 19)
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, d
+	jr	BB20_4
+BB20_3:
+	ld	hl, (iy)
+	ld	(ix - 3), hl
+	ld	a, (iy + 3)
+	ld	(ix - 6), a
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	(ix - 13), hl
+	ld	d, (iy + 15)
+	ld	hl, (iy + 16)
+	ld	(ix - 9), hl
+	ld	a, (iy + 19)
+	ld	(ix - 10), a
+	ld	a, (iy + 11)
+	call	__fneg
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (ix - 13)
+	ld	a, d
+	call	__fmul
+	ld	hl, (ix - 9)
+	ld	e, (ix - 10)
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, (ix - 6)
+BB20_4:
+	call	__fadd
+	jp	BB20_11
+BB20_5:
+	ld	bc, (iy + 12)
+	ld	hl, (iy + 16)
+	ld	a, (iy + 15)
+	jr	BB20_7
+BB20_6:
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 16)
+	ld	a, (iy + 11)
+BB20_7:
+	ld	e, (iy + 19)
+	jr	BB20_9
+BB20_8:
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 11)
+	ld	e, (iy + 15)
+BB20_9:
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB20_12
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	hl, (iy + 4)
+	ld	a, (iy + 3)
+	ld	e, (iy + 7)
+	call	__fsub
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+BB20_11:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB20_12:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI20_0
+JTI20_0:
+	dl	BB20_2
+	dl	BB20_3
+	dl	BB20_5
+	dl	BB20_6
+	dl	BB20_8
+
+	section	.text,"ax",@progbits
+	private	_solve_buoyant
+_solve_buoyant:
+	ld	hl, -6
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB21_10
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI21_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB21_2:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	call	__fmul
+	jp	BB21_9
+BB21_3:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 7)
+	jr	BB21_6
+BB21_4:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	jr	BB21_7
+BB21_5:
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 11)
+BB21_6:
+	ld	e, (iy + 15)
+BB21_7:
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB21_10
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+BB21_9:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB21_10:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI21_0
+JTI21_0:
+	dl	BB21_2
+	dl	BB21_5
+	dl	BB21_3
+	dl	BB21_4
+
+	section	.text,"ax",@progbits
+	private	_solve_continuity
+_solve_continuity:
+	ld	hl, -7
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB22_10
+	ld	iy, (ix + 9)
+	ld	hl, 1
+	ld	(ix - 3), hl
+	ld	e, a
+	ld	hl, JTI22_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB22_2:
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB22_7
+BB22_3:
+	ld	de, (iy + 12)
+	ld	a, (iy + 15)
+	jr	BB22_5
+BB22_4:
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+BB22_5:
+	ld	(ix - 7), a
+	ld	l, a
+	push	hl
+	ld	(ix - 6), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	ld	iy, (ix + 9)
+	jp	p, BB22_9
+	jr	BB22_10
+BB22_6:
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB22_7:
+	ld	(ix - 7), a
+	ld	l, a
+	push	hl
+	ld	(ix - 6), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB22_10
+	ld	iy, (ix + 9)
+	lea	iy, iy + 8
+	ld	hl, 3
+	ld	(ix - 3), hl
+BB22_9:
+	ld	de, (iy)
+	ld	a, (iy + 3)
+	ld	c, 2
+	ld	hl, (ix - 3)
+	call	__ishl
+	push	hl
+	pop	bc
+	ld	iy, (ix + 9)
+	add	iy, bc
+	ld	hl, (iy)
+	push	de
+	pop	bc
+	ld	e, (iy + 3)
+	call	__fmul
+	ld	hl, (ix - 6)
+	ld	e, (ix - 7)
+	call	__fdiv
+	ld	iy, (ix + 12)
+	ld	(iy), bc
+	ld	l, 1
+	ld	(iy + 3), a
+BB22_10:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI22_0
+JTI22_0:
+	dl	BB22_2
+	dl	BB22_6
+	dl	BB22_3
+	dl	BB22_4
+
+	section	.text,"ax",@progbits
+	private	_solve_omega_linear
+_solve_omega_linear:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	(ix + 6), a
+	ld	(ix + 9), hl
+	ld	(ix + 12), de
+	pop	ix
+	jp	_solve_affine_mul4
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_torque
+_solve_torque:
+	ld	hl, -6
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB24_11
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI24_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB24_2:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	(ix - 3), bc
+	ld	(ix - 6), a
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	push	de
+	push	hl
+	call	_sin
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	call	__fmul
+	jp	BB24_10
+BB24_3:
+	ld	hl, (iy + 4)
+	ld	(ix - 3), hl
+	ld	a, (iy + 7)
+	jp	BB24_8
+BB24_4:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB24_6
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+	ld	iyl, a
+	ld	(ix - 3), bc
+	push	bc
+	pop	hl
+	ld	e, iyl
+	ld	bc, -8388608
+	ld	a, -65
+	call	__fcmp
+	jp	p, BB24_12
+BB24_6:
+	ld	l, 0
+	jp	BB24_11
+BB24_7:
+	ld	hl, (iy + 8)
+	ld	(ix - 3), hl
+	ld	a, (iy + 11)
+BB24_8:
+	ld	(ix - 6), a
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	push	de
+	push	hl
+	call	_sin
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB24_11
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+BB24_10:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB24_11:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+BB24_12:
+	ld	e, 63
+	ld	hl, -8388608
+	ld	bc, (ix - 3)
+	ld	a, iyl
+	call	__fcmp
+	jp	m, BB24_11
+	push	iy
+	ld	hl, (ix - 3)
+	push	hl
+	call	_asin
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	jr	BB24_10
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI24_0
+JTI24_0:
+	dl	BB24_2
+	dl	BB24_7
+	dl	BB24_3
+	dl	BB24_4
+
+	section	.text,"ax",@progbits
+	private	_solve_rotational_ke
+_solve_rotational_ke:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	(ix + 6), a
+	ld	(ix + 9), hl
+	ld	(ix + 12), de
+	pop	ix
+	jp	_solve_kinetic_energy
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_angular_momentum
+_solve_angular_momentum:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	bc, -8388608
+	push	de
+	ld	de, 63
+	push	de
+	push	bc
+	push	hl
+	ld	l, a
+	push	hl
+	call	_solve_scaled_product3
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_period_frequency
+_solve_period_frequency:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	d, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB27_2
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB27_4
+BB27_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB27_6
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB27_4:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	ld	d, 0
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB27_6
+	ld	iy, (ix + 12)
+	ld	bc, -8388608
+	ld	a, 63
+	ld	d, 1
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB27_6:
+	ld	a, d
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_spring_period
+_solve_spring_period:
+	ld	hl, -9
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	d, 64
+	ld	a, l
+	or	a, a
+	jr	nz, BB28_4
+	ld	bc, (iy + 8)
+	ld	d, (iy + 11)
+	or	a, a
+	sbc	hl, hl
+	ld	a, d
+	call	__fcmp
+	jp	p, BB28_8
+	ld	(ix - 3), bc
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	hl, (iy + 4)
+	ld	e, (iy + 7)
+	ld	iyl, e
+	ld	bc, 0
+	xor	a, a
+	call	__fcmp
+	ld	e, a
+	jp	m, BB28_11
+	push	hl
+	pop	bc
+	ld	a, iyl
+	ld	hl, (ix - 3)
+	ld	e, d
+	call	__fdiv
+	ld	l, a
+	push	hl
+	push	bc
+	call	_sqrt
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	ld	hl, -3600421
+	ld	e, 64
+	jr	BB28_6
+BB28_4:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB28_9
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, -3600421
+	ld	e, d
+	call	__fdiv
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	d, a
+	push	hl
+	pop	bc
+	ld	a, e
+	lea	hl, iy
+	ld	e, d
+BB28_6:
+	call	__fmul
+BB28_7:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+	jr	BB28_11
+BB28_8:
+	ld	e, 0
+	jr	BB28_11
+BB28_9:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB28_11
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, -3600421
+	ld	e, d
+	call	__fdiv
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	p, BB28_12
+BB28_11:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+BB28_12:
+	ld	iy, (ix + 9)
+	ld	hl, (iy + 4)
+	ld	(ix - 9), hl
+	ld	a, (iy + 7)
+	ld	iyl, a
+	ld	bc, (ix - 6)
+	ld	de, (ix - 3)
+	ld	a, e
+	push	bc
+	pop	hl
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (ix - 9)
+	ld	a, iyl
+	call	__fdiv
+	jp	BB28_7
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_pendulum_period
+_solve_pendulum_period:
+	ld	hl, -9
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	d, 64
+	ld	a, l
+	or	a, a
+	jr	nz, BB29_4
+	ld	bc, (iy + 8)
+	ld	d, (iy + 11)
+	or	a, a
+	sbc	hl, hl
+	ld	a, d
+	call	__fcmp
+	jp	p, BB29_8
+	ld	(ix - 3), bc
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	hl, (iy + 4)
+	ld	e, (iy + 7)
+	ld	iyl, e
+	ld	bc, 0
+	xor	a, a
+	call	__fcmp
+	ld	e, a
+	jp	m, BB29_11
+	push	hl
+	pop	bc
+	ld	a, iyl
+	ld	hl, (ix - 3)
+	ld	e, d
+	call	__fdiv
+	ld	l, a
+	push	hl
+	push	bc
+	call	_sqrt
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	ld	hl, -3600421
+	ld	e, 64
+	jr	BB29_6
+BB29_4:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB29_9
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, -3600421
+	ld	e, d
+	call	__fdiv
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	d, a
+	push	hl
+	pop	bc
+	ld	a, e
+	lea	hl, iy
+	ld	e, d
+BB29_6:
+	call	__fmul
+BB29_7:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+	jr	BB29_11
+BB29_8:
+	ld	e, 0
+	jr	BB29_11
+BB29_9:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB29_11
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, -3600421
+	ld	e, d
+	call	__fdiv
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	p, BB29_12
+BB29_11:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+BB29_12:
+	ld	iy, (ix + 9)
+	ld	hl, (iy + 4)
+	ld	(ix - 9), hl
+	ld	a, (iy + 7)
+	ld	iyl, a
+	ld	bc, (ix - 6)
+	ld	de, (ix - 3)
+	ld	a, e
+	push	bc
+	pop	hl
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (ix - 9)
+	ld	a, iyl
+	call	__fdiv
+	jp	BB29_7
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_coulomb_force
+_solve_coulomb_force:
+	ld	hl, -7
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	de, 0
+	ld	l, d
+	ld	(ix - 1), l
+	cp	a, 4
+	jp	nc, BB30_13
+	ld	bc, 400454
+	ld	iyh, 80
+	ld	e, a
+	ld	hl, JTI30_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB30_2:
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	de, (iy + 12)
+	ld	a, (iy + 15)
+	ld	(ix - 7), a
+	ld	l, a
+	push	hl
+	ld	(ix - 4), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB30_13
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	l, a
+	push	hl
+	push	bc
+	call	_fabsf
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	ld	hl, 400454
+	ld	e, 80
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	d, a
+	ld	bc, (ix - 4)
+	ld	a, (ix - 7)
+	push	bc
+	pop	hl
+	ld	e, a
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	jp	BB30_11
+BB30_4:
+	ld	e, iyh
+	ld	iy, (ix + 9)
+	push	bc
+	pop	hl
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	jp	BB30_9
+BB30_5:
+	ld	iy, (ix + 9)
+	lea	hl, iy
+	ld	bc, (hl)
+	ld	d, (iy + 3)
+	or	a, a
+	sbc	hl, hl
+	ld	e, h
+	ld	(ix - 4), bc
+	ld	a, d
+	call	__fcmp
+	jp	p, BB30_13
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	l, a
+	push	hl
+	push	bc
+	ld	(ix - 7), d
+	call	_fabsf
+	ld	iyl, 0
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	ld	hl, 400454
+	ld	e, 80
+	call	__fmul
+	ld	hl, (ix - 4)
+	ld	e, (ix - 7)
+	call	__fdiv
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, 0
+	ld	a, iyl
+	call	__fcmp
+	jp	m, BB30_13
+	push	de
+	push	hl
+	call	_sqrt
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	jp	BB30_12
+BB30_8:
+	ld	e, iyh
+	ld	iy, (ix + 9)
+	push	bc
+	pop	hl
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+BB30_9:
+	call	__fmul
+	ld	l, a
+	ld	(ix - 4), hl
+	push	hl
+	ld	(ix - 7), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB30_13
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	ld	a, (iy + 3)
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	d, a
+	push	hl
+	pop	bc
+	ld	a, e
+	lea	hl, iy
+	ld	e, d
+	call	__fmul
+	ld	hl, (ix - 7)
+	ld	de, (ix - 4)
+BB30_11:
+	call	__fdiv
+BB30_12:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(ix - 1), l
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB30_13:
+	ld	a, (ix - 1)
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI30_0
+JTI30_0:
+	dl	BB30_2
+	dl	BB30_8
+	dl	BB30_4
+	dl	BB30_5
+
+	section	.text,"ax",@progbits
+	private	_solve_electric_field
+_solve_electric_field:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB31_2
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB31_6
+BB31_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB31_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fmul
+	jr	BB31_8
+BB31_4:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB31_9
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB31_6:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB31_9
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+BB31_8:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB31_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_potential_energy
+_solve_potential_energy:
+	ld	hl, -6
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB32_11
+	ld	iy, (ix + 9)
+	ld	b, 80
+	ld	e, a
+	ld	hl, JTI32_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB32_2:
+	ld	de, (iy + 12)
+	ld	a, (iy + 15)
+	jr	BB32_5
+BB32_3:
+	ld	e, b
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB32_8
+BB32_4:
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB32_5:
+	ld	(ix - 6), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB32_11
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, 400454
+	ld	e, 80
+	call	__fmul
+	push	bc
+	pop	de
+	ld	hl, 2
+	jr	BB32_10
+BB32_7:
+	ld	e, b
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+BB32_8:
+	ld	hl, 400454
+	call	__fmul
+	ld	l, a
+	ld	(ix - 6), hl
+	push	hl
+	ld	(ix - 3), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB32_11
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	de, (iy)
+	ld	a, (iy + 3)
+	ld	hl, 3
+	ld	bc, (ix - 6)
+	ld	(ix - 6), c
+BB32_10:
+	ld	c, 2
+	call	__ishl
+	push	hl
+	pop	bc
+	ld	iy, (ix + 9)
+	add	iy, bc
+	ld	hl, (iy)
+	push	de
+	pop	bc
+	ld	e, (iy + 3)
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, (ix - 6)
+	call	__fdiv
+	ld	iy, (ix + 12)
+	ld	(iy), bc
+	ld	l, 1
+	ld	(iy + 3), a
+BB32_11:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI32_0
+JTI32_0:
+	dl	BB32_2
+	dl	BB32_7
+	dl	BB32_3
+	dl	BB32_4
+
+	section	.text,"ax",@progbits
+	private	_solve_capacitance
+_solve_capacitance:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB33_2
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB33_6
+BB33_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB33_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fmul
+	jr	BB33_8
+BB33_4:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB33_9
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB33_6:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB33_9
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+BB33_8:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB33_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_parallel_plate
+_solve_parallel_plate:
+	ld	hl, -6
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB34_11
+	ld	iy, (ix + 9)
+	ld	b, 45
+	ld	e, a
+	ld	hl, JTI34_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB34_2:
+	ld	de, (iy + 12)
+	ld	a, (iy + 15)
+	jr	BB34_5
+BB34_3:
+	ld	e, b
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB34_8
+BB34_4:
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB34_5:
+	ld	(ix - 6), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB34_11
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, 1814747
+	ld	e, 45
+	call	__fmul
+	push	bc
+	pop	de
+	ld	hl, 2
+	jr	BB34_10
+BB34_7:
+	ld	e, b
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+BB34_8:
+	ld	hl, 1814747
+	call	__fmul
+	ld	l, a
+	ld	(ix - 6), hl
+	push	hl
+	ld	(ix - 3), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB34_11
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	de, (iy)
+	ld	a, (iy + 3)
+	ld	hl, 3
+	ld	bc, (ix - 6)
+	ld	(ix - 6), c
+BB34_10:
+	ld	c, 2
+	call	__ishl
+	push	hl
+	pop	bc
+	ld	iy, (ix + 9)
+	add	iy, bc
+	ld	hl, (iy)
+	push	de
+	pop	bc
+	ld	e, (iy + 3)
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, (ix - 6)
+	call	__fdiv
+	ld	iy, (ix + 12)
+	ld	(iy), bc
+	ld	l, 1
+	ld	(iy + 3), a
+BB34_11:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI34_0
+JTI34_0:
+	dl	BB34_2
+	dl	BB34_7
+	dl	BB34_3
+	dl	BB34_4
+
+	section	.text,"ax",@progbits
+	private	_solve_current
+_solve_current:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB35_2
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB35_6
+BB35_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB35_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fmul
+	jr	BB35_8
+BB35_4:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB35_9
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB35_6:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB35_9
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+BB35_8:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB35_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_resistance
+_solve_resistance:
+	ld	hl, -7
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB36_10
+	ld	iy, (ix + 9)
+	ld	bc, 3
+	ld	e, a
+	ld	hl, JTI36_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB36_2:
+	ld	de, (iy + 12)
+	ld	a, (iy + 15)
+	jr	BB36_5
+BB36_3:
+	ld	(ix - 7), bc
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB36_8
+BB36_4:
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB36_5:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB36_10
+	ld	iy, (ix + 9)
+	lea	iy, iy + 4
+	ld	hl, 2
+	ld	(ix - 7), hl
+	jr	BB36_9
+BB36_7:
+	ld	(ix - 7), bc
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+BB36_8:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	ld	iy, (ix + 9)
+	jp	m, BB36_10
+BB36_9:
+	ld	de, (iy)
+	ld	a, (iy + 3)
+	ld	c, 2
+	ld	hl, (ix - 7)
+	call	__ishl
+	push	hl
+	pop	bc
+	ld	iy, (ix + 9)
+	add	iy, bc
+	ld	hl, (iy)
+	push	de
+	pop	bc
+	ld	e, (iy + 3)
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+	ld	iy, (ix + 12)
+	ld	(iy), bc
+	ld	l, 1
+	ld	(iy + 3), a
+BB36_10:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI36_0
+JTI36_0:
+	dl	BB36_2
+	dl	BB36_7
+	dl	BB36_3
+	dl	BB36_4
+
+	section	.text,"ax",@progbits
+	private	_solve_power_iv
+_solve_power_iv:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	bc, -8388608
+	push	de
+	ld	de, 63
+	push	de
+	push	bc
+	push	hl
+	ld	l, a
+	push	hl
+	call	_solve_scaled_product3
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_ohms_law
+_solve_ohms_law:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB38_2
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB38_6
+BB38_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB38_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fmul
+	jr	BB38_8
+BB38_4:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB38_9
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB38_6:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB38_9
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+BB38_8:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB38_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_rc_tau
+_solve_rc_tau:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	bc, -8388608
+	push	de
+	ld	de, 63
+	push	de
+	push	bc
+	push	hl
+	ld	l, a
+	push	hl
+	call	_solve_scaled_product3
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_wire_field
+_solve_wire_field:
+	ld	hl, -6
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	d, 64
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB40_3
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	ld	(ix - 6), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB40_9
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, -5723719
+	ld	e, 53
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	d, a
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	ld	hl, -3600421
+	ld	e, 64
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	jp	BB40_8
+BB40_3:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB40_5
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	ld	hl, -3600421
+	ld	e, d
+	call	__fmul
+	ld	hl, (iy)
+	ld	e, (iy + 3)
+	call	__fmul
+	ld	hl, -5723719
+	ld	e, 53
+	jp	BB40_8
+BB40_5:
+	ld	a, l
+	cp	a, 2
+	jp	nz, BB40_9
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, -3600421
+	ld	e, d
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB40_9
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, -5723719
+	ld	e, 53
+	call	__fmul
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+BB40_8:
+	call	__fdiv
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB40_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_charge_magnetic_force
+_solve_charge_magnetic_force:
+	ld	hl, -6
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 5
+	jp	nc, BB41_13
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI41_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB41_2:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	call	__fmul
+	ld	(ix - 3), bc
+	ld	(ix - 6), a
+	ld	hl, (iy + 16)
+	ld	e, (iy + 19)
+	push	de
+	push	hl
+	call	_sin
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	call	__fmul
+	jp	BB41_12
+BB41_3:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB41_5
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+	ld	iyl, a
+	ld	(ix - 3), bc
+	push	bc
+	pop	hl
+	ld	e, iyl
+	ld	bc, -8388608
+	ld	a, -65
+	call	__fcmp
+	jp	p, BB41_14
+BB41_5:
+	ld	l, 0
+	jp	BB41_13
+BB41_6:
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 11)
+	jr	BB41_8
+BB41_7:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 7)
+BB41_8:
+	ld	e, (iy + 15)
+	jr	BB41_10
+BB41_9:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+BB41_10:
+	call	__fmul
+	ld	(ix - 3), bc
+	ld	(ix - 6), a
+	ld	hl, (iy + 16)
+	ld	e, (iy + 19)
+	push	de
+	push	hl
+	call	_sin
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB41_13
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+BB41_12:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB41_13:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+BB41_14:
+	ld	e, 63
+	ld	hl, -8388608
+	ld	bc, (ix - 3)
+	ld	a, iyl
+	call	__fcmp
+	jp	m, BB41_13
+	push	iy
+	ld	hl, (ix - 3)
+	push	hl
+	call	_asin
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	jr	BB41_12
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI41_0
+JTI41_0:
+	dl	BB41_2
+	dl	BB41_6
+	dl	BB41_7
+	dl	BB41_9
+	dl	BB41_3
+
+	section	.text,"ax",@progbits
+	private	_solve_flux
+_solve_flux:
+	ld	hl, -6
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB42_11
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI42_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB42_2:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	(ix - 3), bc
+	ld	(ix - 6), a
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	push	de
+	push	hl
+	call	_cos
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	call	__fmul
+	jp	BB42_10
+BB42_3:
+	ld	hl, (iy + 4)
+	ld	(ix - 3), hl
+	ld	a, (iy + 7)
+	jp	BB42_8
+BB42_4:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB42_6
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+	ld	iyl, a
+	ld	(ix - 3), bc
+	push	bc
+	pop	hl
+	ld	e, iyl
+	ld	bc, -8388608
+	ld	a, -65
+	call	__fcmp
+	jp	p, BB42_12
+BB42_6:
+	ld	l, 0
+	jp	BB42_11
+BB42_7:
+	ld	hl, (iy + 8)
+	ld	(ix - 3), hl
+	ld	a, (iy + 11)
+BB42_8:
+	ld	(ix - 6), a
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	push	de
+	push	hl
+	call	_cos
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB42_11
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+BB42_10:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB42_11:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+BB42_12:
+	ld	e, 63
+	ld	hl, -8388608
+	ld	bc, (ix - 3)
+	ld	a, iyl
+	call	__fcmp
+	jp	m, BB42_11
+	push	iy
+	ld	hl, (ix - 3)
+	push	hl
+	call	_acos
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	jr	BB42_10
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI42_0
+JTI42_0:
+	dl	BB42_2
+	dl	BB42_7
+	dl	BB42_3
+	dl	BB42_4
+
+	section	.text,"ax",@progbits
+	private	_solve_faraday
+_solve_faraday:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB43_2
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB43_6
+BB43_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB43_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fmul
+	jr	BB43_8
+BB43_4:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB43_9
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB43_6:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB43_9
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	hl, (iy + 4)
+	ld	e, (iy + 7)
+	push	de
+	push	hl
+	call	_fabsf
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+BB43_8:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB43_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_motional_emf
+_solve_motional_emf:
+	call	__frameset0
+	ld	a, (ix + 6)
+	ld	hl, (ix + 9)
+	ld	de, (ix + 12)
+	ld	bc, -8388608
+	push	de
+	ld	de, 63
+	push	de
+	push	bc
+	push	hl
+	ld	l, a
+	push	hl
+	call	_solve_scaled_product3
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_ideal_gas
+_solve_ideal_gas:
+	ld	hl, -4
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB45_11
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI45_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB45_2:
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB45_8
+BB45_3:
+	ld	de, (iy + 12)
+	ld	a, (iy + 15)
+	jr	BB45_5
+BB45_4:
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+BB45_5:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB45_11
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	hl, (iy + 4)
+	ld	a, (iy + 3)
+	ld	e, (iy + 7)
+	call	__fmul
+	push	bc
+	pop	iy
+	ld	d, a
+	ld	bc, (ix - 3)
+	ld	a, (ix - 4)
+	ld	hl, 325059
+	ld	e, 65
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	jr	BB45_10
+BB45_7:
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB45_8:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB45_11
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	ld	hl, 325059
+	ld	e, 65
+	call	__fmul
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+BB45_10:
+	call	__fdiv
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB45_11:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI45_0
+JTI45_0:
+	dl	BB45_2
+	dl	BB45_7
+	dl	BB45_3
+	dl	BB45_4
+
+	section	.text,"ax",@progbits
+	private	_solve_internal_energy
+_solve_internal_energy:
+	ld	hl, -7
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	d, 65
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB46_2
+	ld	hl, -4194304
+	ld	e, 63
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	call	__fmul
+	ld	hl, 325059
+	ld	e, d
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	call	__fmul
+	jr	BB46_8
+BB46_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB46_4
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB46_6
+BB46_4:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB46_9
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+BB46_6:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB46_9
+	ld	iy, (ix + 9)
+	ld	hl, (iy)
+	ld	(ix - 7), hl
+	ld	d, (iy + 3)
+	ld	bc, (ix - 3)
+	ld	a, (ix - 4)
+	ld	hl, 4681892
+	ld	e, 65
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (ix - 7)
+	ld	a, d
+	call	__fdiv
+BB46_8:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB46_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_heat_transfer
+_solve_heat_transfer:
+	ld	hl, -6
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 5
+	jp	nc, BB47_13
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI47_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB47_2:
+	ld	de, (iy + 16)
+	ld	a, (iy + 19)
+	jr	BB47_10
+BB47_3:
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 11)
+	jr	BB47_5
+BB47_4:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 7)
+BB47_5:
+	ld	e, (iy + 15)
+	jr	BB47_7
+BB47_6:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+BB47_7:
+	call	__fmul
+	ld	l, a
+	ld	(ix - 6), hl
+	push	hl
+	ld	(ix - 3), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB47_13
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	de, (iy)
+	ld	a, (iy + 3)
+	ld	hl, 4
+	ld	bc, (ix - 6)
+	ld	(ix - 6), c
+	jr	BB47_12
+BB47_9:
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB47_10:
+	ld	(ix - 6), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB47_13
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	push	bc
+	pop	de
+	ld	hl, 3
+BB47_12:
+	ld	c, 2
+	call	__ishl
+	push	hl
+	pop	bc
+	ld	iy, (ix + 9)
+	add	iy, bc
+	ld	hl, (iy)
+	push	de
+	pop	bc
+	ld	e, (iy + 3)
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, (ix - 6)
+	call	__fdiv
+	ld	iy, (ix + 12)
+	ld	(iy), bc
+	ld	l, 1
+	ld	(iy + 3), a
+BB47_13:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI47_0
+JTI47_0:
+	dl	BB47_2
+	dl	BB47_3
+	dl	BB47_4
+	dl	BB47_6
+	dl	BB47_9
+
+	section	.text,"ax",@progbits
+	private	_solve_first_law
+_solve_first_law:
+	call	__frameset0
+	ld	e, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	l, 0
+	ld	a, e
+	or	a, a
+	jr	nz, BB48_2
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fadd
+	jr	BB48_7
+BB48_2:
+	ld	a, e
+	cp	a, 1
+	jr	nz, BB48_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	jr	BB48_6
+BB48_4:
+	ld	a, e
+	cp	a, 2
+	jr	nz, BB48_8
+	ld	bc, (iy)
+	ld	hl, (iy + 4)
+	ld	a, (iy + 3)
+	ld	e, (iy + 7)
+BB48_6:
+	call	__fsub
+BB48_7:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB48_8:
+	ld	a, l
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_specific_heat
+_solve_specific_heat:
+	ld	hl, -6
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB49_10
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI49_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB49_2:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	call	__fmul
+	jp	BB49_9
+BB49_3:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 7)
+	jr	BB49_6
+BB49_4:
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	jr	BB49_7
+BB49_5:
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 11)
+BB49_6:
+	ld	e, (iy + 15)
+BB49_7:
+	call	__fmul
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB49_10
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+BB49_9:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB49_10:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI49_0
+JTI49_0:
+	dl	BB49_2
+	dl	BB49_5
+	dl	BB49_3
+	dl	BB49_4
+
+	section	.text,"ax",@progbits
+	private	_solve_particle_kinetic
+_solve_particle_kinetic:
+	call	__frameset0
+	ld	c, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	hl, -3657032
+	ld	e, 25
+	ld	d, 0
+	ld	a, c
+	or	a, a
+	jr	nz, BB50_2
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	call	__fmul
+	jr	BB50_4
+BB50_2:
+	ld	a, c
+	cp	a, 1
+	jr	nz, BB50_5
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	call	__fdiv
+BB50_4:
+	ld	iy, (ix + 12)
+	ld	d, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB50_5:
+	ld	a, d
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_wave_speed
+_solve_wave_speed:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB51_2
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB51_6
+BB51_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB51_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fmul
+	jr	BB51_8
+BB51_4:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB51_9
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB51_6:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB51_9
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+BB51_8:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB51_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_refractive_index
+_solve_refractive_index:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	d, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB52_2
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB52_4
+BB52_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB52_6
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB52_4:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	ld	d, 0
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB52_6
+	ld	iy, (ix + 12)
+	ld	bc, -7402216
+	ld	a, 77
+	ld	d, 1
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB52_6:
+	ld	a, d
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_lens
+_solve_lens:
+	ld	hl, -14
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB53_3
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	ld	(ix - 6), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB53_7
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB53_6
+BB53_3:
+	ld	bc, (ix + 9)
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB53_8
+	push	bc
+	pop	iy
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	ld	(ix - 6), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB53_7
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB53_6:
+	ld	(ix - 10), a
+	ld	l, a
+	push	hl
+	ld	(ix - 9), de
+	push	de
+	call	_fabsf
+	ld	bc, -7553844
+	ld	a, 43
+	pop	iy
+	pop	iy
+	call	__fcmp
+	jp	p, BB53_11
+BB53_7:
+	ld	e, 0
+	jp	BB53_14
+BB53_8:
+	ld	a, l
+	cp	a, 2
+	jp	nz, BB53_14
+	push	bc
+	pop	iy
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	hl, (iy + 4)
+	ld	e, (iy + 7)
+	ld	(ix - 13), bc
+	ld	(ix - 14), a
+	ld	(ix - 9), hl
+	ld	(ix - 10), e
+	call	__fadd
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB53_14
+	ld	bc, (ix - 13)
+	ld	a, (ix - 14)
+	ld	hl, (ix - 9)
+	ld	e, (ix - 10)
+	call	__fmul
+	jr	BB53_13
+BB53_11:
+	ld	iy, -8388608
+	lea	bc, iy
+	ld	d, 63
+	ld	a, d
+	ld	hl, (ix - 3)
+	ld	e, (ix - 6)
+	call	__fdiv
+	ld	(ix - 3), bc
+	ld	(ix - 6), a
+	lea	bc, iy
+	ld	a, d
+	ld	hl, (ix - 9)
+	ld	e, (ix - 10)
+	call	__fdiv
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	call	__fsub
+	ld	l, a
+	ld	(ix - 3), hl
+	push	hl
+	ld	(ix - 6), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB53_14
+	ld	bc, -8388608
+	ld	a, 63
+BB53_13:
+	ld	hl, (ix - 6)
+	ld	de, (ix - 3)
+	call	__fdiv
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB53_14:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_magnification
+_solve_magnification:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	e, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB54_2
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB54_6
+BB54_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB54_4
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	call	__fneg
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	call	__fmul
+	jr	BB54_8
+BB54_4:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB54_9
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB54_6:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	e, 0
+	jp	m, BB54_9
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	call	__fneg
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+BB54_8:
+	ld	iy, (ix + 12)
+	ld	e, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB54_9:
+	ld	a, e
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_diffraction
+_solve_diffraction:
+	ld	hl, -10
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB55_13
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI55_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB55_2:
+	ld	hl, (iy + 4)
+	ld	e, (iy + 7)
+	push	de
+	push	hl
+	call	_sin
+	pop	bc
+	pop	bc
+	ld	(ix - 6), de
+	push	de
+	ld	(ix - 3), hl
+	push	hl
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB55_13
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 11)
+	ld	e, (iy + 15)
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	de, (ix - 6)
+	jp	BB55_8
+BB55_4:
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	push	de
+	push	hl
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB55_13
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	hl, (iy)
+	ld	(ix - 3), hl
+	ld	a, (iy + 3)
+	ld	(ix - 6), a
+	ld	hl, (iy + 4)
+	ld	e, (iy + 7)
+	push	de
+	push	hl
+	call	_sin
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 6)
+	call	__fmul
+	ld	iy, (ix + 9)
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	jr	BB55_8
+BB55_6:
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+	ld	(ix - 6), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB55_13
+	ld	iy, (ix + 9)
+	ld	hl, (iy)
+	ld	(ix - 9), hl
+	ld	a, (iy + 3)
+	ld	(ix - 10), a
+	ld	hl, (iy + 4)
+	ld	e, (iy + 7)
+	push	de
+	push	hl
+	call	_sin
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 9)
+	ld	a, (ix - 10)
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, (ix - 6)
+BB55_8:
+	call	__fdiv
+BB55_9:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+	jr	BB55_13
+BB55_10:
+	ld	de, (iy)
+	ld	a, (iy + 3)
+	ld	(ix - 6), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB55_12
+	ld	d, -65
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 11)
+	ld	e, (iy + 15)
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, (ix - 6)
+	call	__fdiv
+	ld	iyl, a
+	ld	(ix - 3), bc
+	push	bc
+	pop	hl
+	ld	e, iyl
+	ld	bc, -8388608
+	ld	a, d
+	call	__fcmp
+	jp	p, BB55_14
+BB55_12:
+	ld	l, 0
+BB55_13:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+BB55_14:
+	ld	e, 63
+	ld	hl, -8388608
+	ld	bc, (ix - 3)
+	ld	a, iyl
+	call	__fcmp
+	jp	m, BB55_13
+	push	iy
+	ld	hl, (ix - 3)
+	push	hl
+	call	_asin
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	jp	BB55_9
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI55_0
+JTI55_0:
+	dl	BB55_2
+	dl	BB55_10
+	dl	BB55_4
+	dl	BB55_6
+
+	section	.text,"ax",@progbits
+	private	_solve_string_speed
+_solve_string_speed:
+	ld	hl, -7
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iyl, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB56_3
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), bc
+	push	bc
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	p, BB56_5
+	ld	iyl, 0
+	jp	BB56_11
+BB56_3:
+	ld	de, (ix + 9)
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB56_7
+	push	de
+	pop	iy
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	push	bc
+	pop	hl
+	ld	e, a
+	call	__fmul
+	ld	hl, (iy + 8)
+	ld	e, (iy + 11)
+	call	__fmul
+	jp	BB56_10
+BB56_5:
+	ld	iy, (ix + 9)
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, 0
+	ld	iyl, b
+	ld	a, iyl
+	call	__fcmp
+	jp	m, BB56_11
+	push	de
+	push	hl
+	call	_sqrt
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	jr	BB56_10
+BB56_7:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB56_11
+	push	de
+	pop	iy
+	ld	de, (iy)
+	ld	a, (iy + 3)
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	ld	iyl, 0
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB56_11
+	ld	iy, (ix + 9)
+	ld	hl, (iy + 4)
+	ld	(ix - 7), hl
+	ld	d, (iy + 7)
+	ld	bc, (ix - 3)
+	ld	a, (ix - 4)
+	push	bc
+	pop	hl
+	ld	e, a
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (ix - 7)
+	ld	a, d
+	call	__fdiv
+BB56_10:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+	ex	de, hl
+	ld	iyl, e
+	ex	de, hl
+BB56_11:
+	ld	a, iyl
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_beat_frequency
+_solve_beat_frequency:
+	call	__frameset0
+	ld	e, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	l, 0
+	ld	a, e
+	or	a, a
+	jr	nz, BB57_2
+	ld	bc, (iy + 4)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 7)
+	ld	e, (iy + 11)
+	call	__fsub
+	ld	l, a
+	push	hl
+	push	bc
+	call	_fabsf
+	push	hl
+	pop	bc
+	pop	hl
+	pop	hl
+	jr	BB57_7
+BB57_2:
+	ld	a, e
+	cp	a, 1
+	jr	nz, BB57_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fadd
+	jr	BB57_6
+BB57_4:
+	ld	a, e
+	cp	a, 2
+	jr	nz, BB57_8
+	ld	bc, (iy + 4)
+	ld	hl, (iy)
+	ld	a, (iy + 7)
+	ld	e, (iy + 3)
+	call	__fsub
+BB57_6:
+	ld	e, a
+BB57_7:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), e
+BB57_8:
+	ld	a, l
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_photon_energy
+_solve_photon_energy:
+	call	__frameset0
+	ld	d, (ix + 6)
+	ld	a, d
+	or	a, a
+	jr	nz, BB58_2
+	ld	iy, (ix + 9)
+	ld	hl, 6050253
+	ld	e, 8
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	call	__fmul
+	ld	hl, (ix + 12)
+	ld	(hl), bc
+	ld	iy, (ix + 12)
+	ld	(iy + 3), a
+BB58_2:
+	ld	a, d
+	or	a, a
+	jr	z, BB58_4
+	ld	a, 0
+	jr	BB58_5
+BB58_4:
+	ld	a, -1
+BB58_5:
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_debroglie
+_solve_debroglie:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	d, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB59_2
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB59_4
+BB59_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB59_6
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB59_4:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	ld	d, 0
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB59_6
+	ld	iy, (ix + 12)
+	ld	bc, 6050253
+	ld	a, 8
+	ld	d, 1
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB59_6:
+	ld	a, d
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_wien_peak
+_solve_wien_peak:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	d, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB60_2
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB60_4
+BB60_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB60_6
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB60_4:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	ld	d, 0
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB60_6
+	ld	iy, (ix + 12)
+	ld	bc, 4066797
+	ld	a, 59
+	ld	d, 1
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB60_6:
+	ld	a, d
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_blackbody_power
+_solve_blackbody_power:
+	ld	hl, -7
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	bc, 7571023
+	ld	e, 51
+	ld	h, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB61_2
+	push	bc
+	pop	hl
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	call	__fmul
+	ld	(ix - 3), bc
+	ld	(ix - 4), a
+	ld	hl, (iy + 8)
+	ld	a, (iy + 11)
+	ld	de, 64
+	push	de
+	ld	de, -8388608
+	push	de
+	ld	e, a
+	push	de
+	push	hl
+	call	_pow
+	pop	bc
+	pop	bc
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 4)
+	call	__fmul
+	jp	BB61_8
+BB61_2:
+	ld	a, l
+	cp	a, 1
+	jp	nz, BB61_5
+	ld	hl, (iy + 8)
+	ld	a, (iy + 11)
+	ld	de, 64
+	push	de
+	ld	bc, -8388608
+	push	bc
+	pop	de
+	push	de
+	ld	e, a
+	push	de
+	push	hl
+	call	_pow
+	pop	bc
+	pop	bc
+	pop	bc
+	pop	bc
+	push	de
+	push	hl
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	h, 0
+	jp	m, BB61_9
+	ld	iy, (ix + 9)
+	ld	hl, (iy)
+	ld	(ix - 3), hl
+	ld	a, (iy + 3)
+	ld	(ix - 4), a
+	ld	hl, (iy + 8)
+	ld	a, (iy + 11)
+	ld	de, 64
+	push	de
+	ld	de, -8388608
+	push	de
+	ld	e, a
+	push	de
+	push	hl
+	call	_pow
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 7571023
+	ld	e, 51
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (ix - 3)
+	ld	a, (ix - 4)
+	call	__fdiv
+	jr	BB61_8
+BB61_5:
+	ld	a, l
+	cp	a, 2
+	jr	nz, BB61_9
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	h, 0
+	jp	m, BB61_9
+	ld	iy, (ix + 9)
+	ld	hl, (iy)
+	ld	(ix - 7), hl
+	ld	d, (iy + 3)
+	ld	bc, (ix - 3)
+	ld	a, (ix - 4)
+	ld	hl, 7571023
+	ld	e, 51
+	call	__fmul
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (ix - 7)
+	ld	a, d
+	call	__fdiv
+	ld	l, a
+	ld	de, 62
+	push	de
+	ld	de, -8388608
+	push	de
+	push	hl
+	push	bc
+	call	_pow
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+BB61_8:
+	ld	iy, (ix + 12)
+	ld	h, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB61_9:
+	ld	a, h
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_photoelectric
+_solve_photoelectric:
+	ld	hl, -3
+	call	__frameset
+	ld	e, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	bc, 6050253
+	ld	l, 0
+	ld	a, e
+	or	a, a
+	jr	nz, BB62_2
+	push	bc
+	pop	hl
+	ld	bc, (iy + 4)
+	ld	de, (iy + 8)
+	ld	(ix - 3), de
+	ld	d, (iy + 11)
+	jr	BB62_6
+BB62_2:
+	ld	a, e
+	cp	a, 1
+	jr	nz, BB62_4
+	ld	bc, (iy)
+	ld	hl, (iy + 8)
+	ld	a, (iy + 3)
+	ld	e, (iy + 11)
+	call	__fadd
+	ld	hl, 6050253
+	ld	e, 8
+	call	__fdiv
+	jr	BB62_7
+BB62_4:
+	ld	a, e
+	cp	a, 2
+	jr	nz, BB62_8
+	push	bc
+	pop	hl
+	ld	bc, (iy + 4)
+	ld	de, (iy)
+	ld	(ix - 3), de
+	ld	d, (iy + 3)
+BB62_6:
+	ld	a, (iy + 7)
+	ld	e, 8
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, d
+	call	__fsub
+BB62_7:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB62_8:
+	ld	a, l
+	pop	hl
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_mass_energy
+_solve_mass_energy:
+	call	__frameset0
+	ld	e, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	l, 0
+	ld	a, e
+	or	a, a
+	jr	nz, BB63_2
+	ld	hl, -7402216
+	ld	e, 77
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	call	__fmul
+	call	__fmul
+	jr	BB63_4
+BB63_2:
+	ld	a, e
+	cp	a, 1
+	jr	nz, BB63_5
+	ld	hl, -6299837
+	ld	e, 91
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	call	__fdiv
+BB63_4:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB63_5:
+	ld	a, l
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_decay
+_solve_decay:
+	ld	hl, -8
+	call	__frameset
+	ld	a, (ix + 6)
+	or	a, a
+	sbc	hl, hl
+	ld	d, h
+	cp	a, 4
+	jp	nc, BB64_15
+	push	hl
+	pop	de
+	ld	e, a
+	ld	iy, JTI64_0
+	add	iy, de
+	add	iy, de
+	add	iy, de
+	ld	iy, (iy)
+	jp	(iy)
+BB64_2:
+	ld	iy, (ix + 9)
+	ld	hl, (iy + 4)
+	ld	(ix - 3), hl
+	ld	a, (iy + 7)
+	ld	(ix - 4), a
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	call	__fneg
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (iy + 12)
+	ld	a, (iy + 15)
+	jp	BB64_13
+BB64_3:
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	d, 0
+	ld	e, d
+	ld	(ix - 3), bc
+	ld	(ix - 4), a
+	call	__fcmp
+	jp	p, BB64_15
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	e, d
+	ld	(ix - 7), bc
+	ld	(ix - 8), a
+	call	__fcmp
+	jp	p, BB64_15
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	push	de
+	push	hl
+	call	_fabsf
+	ld	d, 0
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB64_15
+	ld	bc, (ix - 3)
+	ld	a, (ix - 4)
+	ld	hl, (ix - 7)
+	ld	e, (ix - 8)
+	call	__fdiv
+	ld	l, a
+	push	hl
+	push	bc
+	call	_log
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	call	__fneg
+	ld	iy, (ix + 9)
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	jr	BB64_11
+BB64_7:
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	a, (iy + 3)
+	ld	d, 0
+	ld	e, d
+	call	__fcmp
+	jp	p, BB64_15
+	ld	(ix - 4), a
+	ld	(ix - 3), bc
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	ld	e, d
+	call	__fcmp
+	jp	p, BB64_15
+	ld	(ix - 8), a
+	ld	(ix - 7), bc
+	ld	hl, (iy + 8)
+	ld	e, (iy + 11)
+	push	de
+	push	hl
+	call	_fabsf
+	ld	d, 0
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB64_15
+	ld	bc, (ix - 3)
+	ld	a, (ix - 4)
+	ld	hl, (ix - 7)
+	ld	e, (ix - 8)
+	call	__fdiv
+	ld	l, a
+	push	hl
+	push	bc
+	call	_log
+	push	hl
+	pop	bc
+	ld	a, e
+	pop	hl
+	pop	hl
+	call	__fneg
+	ld	iy, (ix + 9)
+	ld	hl, (iy + 8)
+	ld	e, (iy + 11)
+BB64_11:
+	call	__fdiv
+	jr	BB64_14
+BB64_12:
+	ld	iy, (ix + 9)
+	ld	hl, (iy)
+	ld	(ix - 3), hl
+	ld	a, (iy + 3)
+	ld	(ix - 4), a
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 11)
+	ld	e, (iy + 15)
+BB64_13:
+	call	__fmul
+	ld	l, a
+	push	hl
+	push	bc
+	call	_exp
+	pop	bc
+	pop	bc
+	ld	bc, (ix - 3)
+	ld	a, (ix - 4)
+	call	__fmul
+BB64_14:
+	ld	iy, (ix + 12)
+	ld	d, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB64_15:
+	ld	a, d
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI64_0
+JTI64_0:
+	dl	BB64_2
+	dl	BB64_12
+	dl	BB64_3
+	dl	BB64_7
+
+	section	.text,"ax",@progbits
+	private	_solve_half_life
+_solve_half_life:
+	ld	hl, -4
+	call	__frameset
+	ld	l, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	d, 0
+	ld	a, l
+	or	a, a
+	jr	nz, BB65_2
+	ld	de, (iy + 4)
+	ld	a, (iy + 7)
+	jr	BB65_4
+BB65_2:
+	ld	a, l
+	cp	a, 1
+	jr	nz, BB65_6
+	ld	de, (iy)
+	ld	a, (iy + 3)
+BB65_4:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	ld	d, 0
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB65_6
+	ld	iy, (ix + 12)
+	ld	bc, 3240472
+	ld	a, 63
+	ld	d, 1
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB65_6:
+	ld	a, d
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_scaled_product3
+_solve_scaled_product3:
+	ld	hl, -9
+	call	__frameset
+	ld	c, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	hl, (ix + 12)
+	ld	e, (ix + 15)
+	ld	d, 0
+	ld	a, c
+	or	a, a
+	jr	nz, BB66_2
+	ld	d, 1
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+	call	__fmul
+	ld	hl, (iy + 8)
+	ld	e, (iy + 11)
+	call	__fmul
+	ld	hl, (ix + 18)
+	push	hl
+	pop	iy
+	ld	(iy), bc
+	ld	(iy + 3), a
+	jp	BB66_11
+BB66_2:
+	ld	a, c
+	cp	a, 1
+	jr	nz, BB66_4
+	ld	bc, (iy + 8)
+	ld	a, (iy + 11)
+	jr	BB66_6
+BB66_4:
+	ld	a, c
+	cp	a, 2
+	jp	nz, BB66_11
+	ld	bc, (iy + 4)
+	ld	a, (iy + 7)
+BB66_6:
+	call	__fmul
+	ld	l, a
+	ld	(ix - 6), hl
+	push	hl
+	ld	(ix - 9), bc
+	push	bc
+	call	_fabsf
+	ld	d, e
+	pop	bc
+	pop	bc
+	ld	(ix - 3), hl
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	m, BB66_8
+	ld	hl, (ix + 9)
+	ld	bc, (hl)
+	ld	iy, (ix + 9)
+	ld	a, (iy + 3)
+	ld	hl, (ix - 9)
+	ld	(ix - 9), d
+	ld	de, (ix - 6)
+	ld	d, (ix - 9)
+	call	__fdiv
+	ld	hl, (ix + 18)
+	ld	(hl), bc
+	ld	iy, (ix + 18)
+	ld	(iy + 3), a
+BB66_8:
+	ld	hl, (ix - 3)
+	ld	e, d
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	jp	p, BB66_10
+	ld	d, 0
+	jr	BB66_11
+BB66_10:
+	ld	d, -1
+BB66_11:
+	ld	a, d
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_solve_affine_mul4
+_solve_affine_mul4:
+	ld	hl, -4
+	call	__frameset
+	ld	a, (ix + 6)
+	ld	l, 0
+	ld	de, 0
+	cp	a, 4
+	jp	nc, BB67_10
+	ld	iy, (ix + 9)
+	ld	e, a
+	ld	hl, JTI67_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	jp	(hl)
+BB67_2:
+	ld	hl, (iy + 4)
+	ld	(ix - 3), hl
+	ld	d, (iy + 7)
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	a, (iy + 11)
+	ld	e, (iy + 15)
+	jr	BB67_8
+BB67_3:
+	ld	de, (iy + 12)
+	ld	a, (iy + 15)
+	jr	BB67_5
+BB67_4:
+	ld	de, (iy + 8)
+	ld	a, (iy + 11)
+BB67_5:
+	ld	(ix - 4), a
+	ld	l, a
+	push	hl
+	ld	(ix - 3), de
+	push	de
+	call	_fabsf
+	pop	bc
+	pop	bc
+	ld	bc, -7553844
+	ld	a, 43
+	call	__fcmp
+	ld	l, 0
+	jp	m, BB67_10
+	ld	iy, (ix + 9)
+	ld	bc, (iy)
+	ld	hl, (iy + 4)
+	ld	a, (iy + 3)
+	ld	e, (iy + 7)
+	call	__fsub
+	ld	hl, (ix - 3)
+	ld	e, (ix - 4)
+	call	__fdiv
+	jr	BB67_9
+BB67_7:
+	ld	hl, (iy)
+	ld	(ix - 3), hl
+	ld	d, (iy + 3)
+	ld	bc, (iy + 8)
+	ld	hl, (iy + 12)
+	ld	e, (iy + 15)
+	ld	a, (iy + 11)
+	call	__fneg
+BB67_8:
+	call	__fmul
+	ld	hl, (ix - 3)
+	ld	e, d
+	call	__fadd
+BB67_9:
+	ld	iy, (ix + 12)
+	ld	l, 1
+	ld	(iy), bc
+	ld	(iy + 3), a
+BB67_10:
+	ld	a, l
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI67_0
+JTI67_0:
+	dl	BB67_2
+	dl	BB67_7
+	dl	BB67_3
+	dl	BB67_4
+
+	section	.text,"ax",@progbits
+	public	_ui_clear
+_ui_clear:
+	ld	iy, -3145600
+	call	_os_ClrLCD
+	call	_os_HomeUp
+	jp	_os_DrawStatusBar
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_ui_println
+_ui_println:
+	ld	hl, -137
+	call	__frameset
+	ld	hl, (ix + 6)
+	ld	bc, -134
+	lea	iy, ix
+	add	iy, bc
+	lea	de, iy
+	push	ix
+	ld	bc, -137
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+	push	de
+	push	hl
+	call	_ui_with_symbols
+	pop	hl
+	pop	hl
+	ld	bc, -137
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_os_PutStrFull
+	pop	hl
+	ld	iy, -3145600
+	call	_os_NewLine
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_ui_with_symbols
+_ui_with_symbols:
+	ld	hl, -24
+	call	__frameset
+	ld	hl, (ix + 6)
+	ld	iy, 0
+	lea	bc, iy
+	lea	de, iy
+BB70_1:
+	ld	(ix - 3), de
+	add	hl, de
+	ld	(ix - 9), hl
+	ld	e, (hl)
+	ld	a, e
+	or	a, a
+	jp	z, BB70_19
+	push	bc
+	pop	hl
+	ld	(ix - 6), bc
+	ld	bc, 127
+	or	a, a
+	sbc	hl, bc
+	ld	bc, (ix - 6)
+	jp	nc, BB70_19
+	inc	bc
+	ld	(ix - 15), bc
+BB70_4:
+	lea	hl, iy
+	ld	bc, 31
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB70_17
+	ld	(ix - 19), e
+	ld	(ix - 18), iy
+	lea	hl, iy
+	ld	c, 2
+	call	__ishl
+	push	hl
+	pop	de
+	ld	hl, _symbol_map
+	add	hl, de
+	ld	hl, (hl)
+	ld	(ix - 12), hl
+	push	hl
+	call	_strlen
+	push	hl
+	pop	iy
+	pop	hl
+	ld	bc, (ix - 3)
+	push	bc
+	pop	hl
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	ld	de, 0
+	jr	z, BB70_7
+	lea	hl, iy
+	ld	iy, (ix + 6)
+	add	iy, bc
+	ld	e, (iy - 1)
+	push	hl
+	pop	iy
+BB70_7:
+	add	iy, bc
+	lea	bc, iy
+	ld	iy, (ix + 6)
+	ld	(ix - 23), bc
+	add	iy, bc
+	ld	a, (iy)
+	ld	(ix - 20), a
+	ld	a, (iy + 1)
+	ld	(ix - 24), a
+	ld	iy, (ix - 9)
+BB70_8:
+	ld	hl, (ix - 12)
+	ld	l, (hl)
+	ld	a, l
+	or	a, a
+	jr	z, BB70_11
+	ld	a, (iy)
+	cp	a, l
+	jr	nz, BB70_12
+	inc	iy
+	ld	hl, (ix - 12)
+	inc	hl
+	ld	(ix - 12), hl
+	jr	BB70_8
+BB70_11:
+	push	de
+	call	_is_ascii_letter
+	pop	hl
+	bit	0, a
+	jr	z, BB70_13
+BB70_12:
+	ld	iy, (ix - 18)
+	inc	iy
+	ld	e, (ix - 19)
+	jp	BB70_4
+BB70_13:
+	ld	l, (ix - 20)
+	push	hl
+	call	_is_ascii_letter
+	pop	hl
+	bit	0, a
+	jr	z, BB70_16
+	or	a, a
+	sbc	hl, hl
+	ld	l, (ix - 20)
+	push	hl
+	call	_isupper
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB70_16
+	ld	l, (ix - 24)
+	push	hl
+	call	_is_ascii_letter
+	pop	hl
+	bit	0, a
+	jr	nz, BB70_12
+BB70_16:
+	ld	hl, (ix - 18)
+	ld	c, 2
+	call	__ishl
+	push	hl
+	pop	de
+	ld	iy, _symbol_map
+	add	iy, de
+	ld	e, (iy + 3)
+	ld	hl, (ix - 23)
+	ld	(ix - 3), hl
+	ld	iy, 0
+	ld	bc, (ix - 6)
+	jr	BB70_18
+BB70_17:
+	ld	hl, (ix - 3)
+	inc	hl
+	ld	(ix - 3), hl
+	ld	bc, (ix - 6)
+	ld	iy, 0
+BB70_18:
+	ld	hl, (ix + 9)
+	add	hl, bc
+	ld	(hl), e
+	ld	bc, (ix - 15)
+	ld	de, (ix - 3)
+	ld	hl, (ix + 6)
+	jp	BB70_1
+BB70_19:
+	ld	hl, (ix + 9)
+	push	hl
+	pop	iy
+	add	iy, bc
+	ld	(iy), 0
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_is_ascii_letter
+_is_ascii_letter:
+	call	__frameset0
+	or	a, a
+	sbc	hl, hl
+	ld	l, (ix + 6)
+	push	hl
+	call	_isalpha
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB71_2
+	ld	a, 0
+	jr	BB71_3
+BB71_2:
+	ld	a, -1
+BB71_3:
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_ui_wait_for_key
+_ui_wait_for_key:
+	ld	hl, _.str.567
+	push	hl
+	call	_ui_println
+	pop	hl
+	jp	_os_GetKey
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_ui_symbol_debug_viewer
+_ui_symbol_debug_viewer:
+	ld	hl, -175
+	call	__frameset
+	ld	bc, -166
+	lea	hl, ix
+	add	hl, bc
+	ld	de, _ui_symbol_debug_viewer.debug_menu
+	ld	bc, 3
+	lea	iy, ix - 38
+	ld	(ix - 3), bc
+	push	ix
+	ld	bc, -175
+	add	ix, bc
+	ld	(ix), iy
+	pop	ix
+	push	hl
+	pop	iy
+	lea	hl, iy
+	ld	bc, -172
+	lea	iy, ix
+	add	iy, bc
+	ld	(iy), hl
+	ld	bc, (ix - 3)
+BB73_1:
+	push	bc
+	push	de
+	ld	hl, _.str.4.570
+	push	hl
+	call	_ui_select_from_items
+	push	hl
+	pop	de
+	pop	hl
+	pop	hl
+	pop	hl
+	push	de
+	pop	hl
+	ld	bc, 0
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	jp	m, BB73_23
+	push	de
+	pop	hl
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB73_5
+BB73_3:
+	ld	hl, 5
+	push	hl
+	ld	hl, _symbol_debug_sample_view.sample_names
+	push	hl
+	ld	hl, _.str.57.573
+	push	hl
+	call	_ui_select_from_items
+	push	hl
+	pop	iy
+	pop	hl
+	pop	hl
+	pop	hl
+	lea	hl, iy
+	ld	bc, 0
+	push	bc
+	pop	de
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	jp	m, BB73_22
+	ld	bc, -169
+	lea	hl, ix
+	add	hl, bc
+	ld	(hl), iy
+	call	_ui_clear
+	ld	hl, _.str.58.574
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	ld	de, -169
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _symbol_debug_sample_view.sample_expr
+	add	hl, de
+	ld	hl, (hl)
+	ld	de, -169
+	lea	iy, ix
+	add	iy, de
+	ld	(iy), hl
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	ld	hl, _.str.59.575
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	ld	bc, -172
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	bc, -169
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_with_symbols
+	pop	hl
+	pop	hl
+	ld	bc, -172
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	call	_ui_wait_for_key
+	jp	BB73_3
+BB73_5:
+	push	de
+	pop	hl
+	ld	bc, 1
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB73_18
+	ld	hl, 160
+	ld	bc, -169
+	lea	iy, ix
+	add	iy, bc
+BB73_7:
+	ld	(iy), hl
+BB73_8:
+	call	_ui_clear
+	ld	hl, _.str.60.576
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	ld	bc, -169
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	hl, _.str.61.577
+	push	hl
+	ld	hl, 32
+	push	hl
+	ld	bc, -172
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	bc, -172
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	ld	(ix - 38), 71
+	ld	(ix - 37), 58
+	ld	(ix - 36), 32
+	ld	bc, -169
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	ld	a, l
+	ld	(ix - 35), a
+	ld	(ix - 34), 0
+	pea	ix - 38
+	call	_ui_println_raw
+	pop	hl
+	ld	hl, _.str.62.578
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	ld	hl, _.str.63.579
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	call	_os_GetKey
+	ex	de, hl
+	ld	iyl, e
+	ld	iyh, d
+	ex	de, hl
+	dec.sis	hl
+	ld	bc, 0
+	ld	c, l
+	ld	b, h
+	push	bc
+	pop	hl
+	ld	de, 9
+	or	a, a
+	sbc	hl, de
+	jr	c, BB73_10
+	ex	de, hl
+	ld	e, iyl
+	ld	d, iyh
+	ex	de, hl
+	ld.sis	de, 105
+	or	a, a
+	sbc.sis	hl, de
+	jp	nz, BB73_8
+	jr	BB73_11
+BB73_10:
+	ld	hl, JTI73_0
+	add	hl, bc
+	add	hl, bc
+	add	hl, bc
+	ld	hl, (hl)
+	jp	(hl)
+BB73_11:
+	ld	de, 16
+	jr	BB73_13
+BB73_12:
+	ld	de, 240
+BB73_13:
+	ld	bc, -169
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	add	hl, de
+BB73_14:
+	ld	bc, 255
+BB73_15:
+	call	__iand
+	ld	de, -169
+	lea	iy, ix
+	add	iy, de
+	jp	BB73_7
+BB73_16:
+	ld	de, -169
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	inc	hl
+	jr	BB73_14
+BB73_17:
+	ld	bc, 255
+	ld	de, -169
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	add	hl, bc
+	jr	BB73_15
+BB73_18:
+	ex	de, hl
+	ld	de, 2
+	or	a, a
+	sbc	hl, de
+	ld	de, _ui_symbol_debug_viewer.debug_menu
+	ld	bc, 3
+	jp	nz, BB73_1
+BB73_19:
+	call	_ui_clear
+	ld	hl, _.str.64.580
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	ld	hl, 32
+	push	hl
+	ld	bc, -175
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	hl, _.str.65.581
+	push	hl
+	call	_os_GetStringInput
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, _.str.7.582
+	push	hl
+	ld	bc, -175
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_strcmp
+	pop	de
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB73_22
+	ld	hl, _.str.8.583
+	push	hl
+	ld	bc, -175
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_strcmp
+	pop	de
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB73_22
+	call	_ui_clear
+	ld	hl, _.str.58.574
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	ld	bc, -175
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	ld	hl, _.str.59.575
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	ld	bc, -172
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	bc, -175
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_with_symbols
+	pop	hl
+	pop	hl
+	ld	bc, -172
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_ui_println_raw
+	pop	hl
+	call	_ui_wait_for_key
+	jp	BB73_19
+BB73_22:
+	ld	de, _ui_symbol_debug_viewer.debug_menu
+	ld	bc, 3
+	jp	BB73_1
+BB73_23:
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI73_0
+JTI73_0:
+	dl	BB73_11
+	dl	BB73_12
+	dl	BB73_16
+	dl	BB73_17
+	dl	BB73_11
+	dl	BB73_8
+	dl	BB73_16
+	dl	BB73_17
+	dl	BB73_22
+
+	section	.text,"ax",@progbits
+	public	_ui_select_from_items
+_ui_select_from_items:
+	ld	hl, -65
+	call	__frameset
+	ld	hl, 0
+	push	hl
+	call	_os_FontSelect
+	ld	hl, (ix + 12)
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB74_3
+	ld	hl, 1
+	push	hl
+BB74_2:
+	call	_os_FontSelect
+	pop	hl
+	scf
+	sbc	hl, hl
+	jp	BB74_37
+BB74_3:
+	ld	de, -4
+	lea	bc, ix - 32
+	ld	(ix - 35), bc
+	dec	hl
+	ld	(ix - 65), hl
+	or	a, a
+	sbc	hl, hl
+	push	hl
+	pop	iy
+	ld	(ix - 38), hl
+BB74_4:
+	lea	hl, iy
+	add	hl, de
+	ld	(ix - 62), hl
+	lea	hl, iy
+	inc	hl
+	ld	(ix - 59), hl
+	ld	(ix - 53), iy
+BB74_5:
+	lea	hl, iy
+	ld	bc, (ix - 38)
+	or	a, a
+	sbc	hl, bc
+	lea	de, iy
+	jr	c, BB74_7
+	push	bc
+	pop	de
+BB74_7:
+	push	de
+	pop	hl
+	ld	bc, 5
+	add	hl, bc
+	push	hl
+	pop	bc
+	lea	hl, iy
+	or	a, a
+	sbc	hl, bc
+	jr	c, BB74_9
+	ld	de, (ix - 62)
+BB74_9:
+	ld	(ix - 38), de
+	push	de
+	pop	iy
+	ld	de, 5
+	add	iy, de
+	lea	hl, iy
+	ld	de, (ix + 12)
+	or	a, a
+	sbc	hl, de
+	ld	(ix - 56), iy
+	jr	c, BB74_11
+	push	de
+	pop	iy
+BB74_11:
+	ld	(ix - 41), iy
+	call	_ui_clear
+	ld	hl, (ix + 6)
+	push	hl
+	ld	hl, _.str.10.594
+	push	hl
+	ld	hl, 32
+	push	hl
+	ld	hl, (ix - 35)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, (ix - 35)
+	push	hl
+	or	a, a
+	sbc	hl, hl
+	push	hl
+	call	_ui_put_line_at
+	pop	hl
+	pop	hl
+	ld	hl, (ix + 12)
+	push	hl
+	ld	hl, (ix - 59)
+	push	hl
+	ld	hl, _.str.11.595
+	push	hl
+	ld	hl, 32
+	push	hl
+	ld	hl, (ix - 35)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, (ix - 35)
+	push	hl
+	ld	hl, 1
+	push	hl
+	call	_ui_put_line_at
+	ld	bc, (ix - 41)
+	pop	hl
+	pop	hl
+	push	bc
+	pop	hl
+	ld	de, (ix - 38)
+	or	a, a
+	sbc	hl, de
+	ld	(ix - 50), de
+	jr	c, BB74_13
+	ld	(ix - 50), bc
+BB74_13:
+	ex	de, hl
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, (ix + 9)
+	add	hl, de
+	ld	(ix - 44), hl
+	ld	a, 2
+	ld	l, a
+	ld	(ix - 47), hl
+	ld	hl, (ix - 38)
+	ld	(ix - 41), hl
+BB74_14:
+	ld	iy, (ix - 56)
+	ld	de, (ix - 50)
+	push	de
+	pop	hl
+	ld	bc, (ix - 41)
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB74_18
+	ld	hl, (ix - 53)
+	ld	bc, (ix - 41)
+	or	a, a
+	sbc	hl, bc
+	ld	hl, 62
+	ex	de, hl
+	jr	z, BB74_17
+	ld	hl, 32
+	ex	de, hl
+BB74_17:
+	inc	bc
+	ld	(ix - 41), bc
+	ld	hl, (ix - 44)
+	ld	iy, (hl)
+	push	iy
+	push	bc
+	push	de
+	ld	hl, _.str.12.596
+	push	hl
+	ld	hl, 32
+	push	hl
+	ld	hl, (ix - 35)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, (ix - 35)
+	push	hl
+	ld	hl, (ix - 47)
+	push	hl
+	call	_ui_put_line_at
+	pop	hl
+	pop	hl
+	ld	iy, (ix - 44)
+	lea	iy, iy + 3
+	ld	(ix - 44), iy
+	ld	hl, (ix - 47)
+	inc	l
+	ld	(ix - 47), hl
+	jr	BB74_14
+BB74_18:
+	lea	hl, iy
+	or	a, a
+	sbc	hl, de
+	push	de
+	pop	hl
+	jr	c, BB74_20
+	lea	hl, iy
+BB74_20:
+	ld	a, e
+	add	a, 2
+	ld	bc, (ix - 38)
+	sub	a, c
+	ld	c, a
+	or	a, a
+	sbc	hl, de
+	push	hl
+	pop	de
+BB74_21:
+	push	de
+	pop	hl
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB74_23
+	ld	hl, _.str.13.597
+	push	hl
+	push	bc
+	ld	(ix - 41), bc
+	ld	(ix - 44), de
+	call	_ui_put_line_at
+	ld	de, (ix - 44)
+	ld	bc, (ix - 41)
+	pop	hl
+	pop	hl
+	inc	c
+	dec	de
+	jr	BB74_21
+BB74_23:
+	ld	hl, _.str.14.598
+	push	hl
+	ld	hl, 7
+	push	hl
+	call	_ui_put_line_at
+	pop	hl
+	pop	hl
+	ld	hl, _.str.15.599
+	push	hl
+	ld	hl, 8
+	push	hl
+	call	_ui_put_line_at
+	pop	hl
+	pop	hl
+	call	_os_GetKey
+	ex	de, hl
+	ld	iyl, e
+	ld	iyh, d
+	ex	de, hl
+	ld	de, 0
+	ld	e, iyl
+	ld	d, iyh
+	dec.sis	de
+	push	de
+	pop	hl
+	ld	bc, 9
+	or	a, a
+	sbc	hl, bc
+	jr	c, BB74_25
+	ex	de, hl
+	ld	e, iyl
+	ld	d, iyh
+	ex	de, hl
+	ld.sis	de, 105
+	or	a, a
+	sbc.sis	hl, de
+	ld	de, 1
+	ld	iy, (ix - 53)
+	jp	nz, BB74_5
+	jr	BB74_36
+BB74_25:
+	ld	hl, JTI74_0
+	add	hl, de
+	add	hl, de
+	add	hl, de
+	ld	hl, (hl)
+	ld	de, 1
+	ld	bc, 0
+	ld	iy, (ix - 53)
+	jp	(hl)
+BB74_26:
+	ld	de, 5
+	add	iy, de
+	lea	hl, iy
+	ld	de, (ix + 12)
+	or	a, a
+	sbc	hl, de
+	jr	c, BB74_35
+	ld	iy, (ix - 65)
+	jr	BB74_35
+BB74_28:
+	lea	hl, iy
+	ld	de, -5
+	add	iy, de
+	ld	de, 5
+	or	a, a
+	sbc	hl, de
+	jr	c, BB74_33
+	jr	BB74_35
+BB74_29:
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	ld	hl, (ix + 12)
+	jr	z, BB74_31
+	lea	hl, iy
+BB74_31:
+	dec	hl
+	push	hl
+	jr	BB74_34
+BB74_32:
+	ld	iy, (ix - 59)
+	lea	hl, iy
+	ld	de, (ix + 12)
+	or	a, a
+	sbc	hl, de
+	jr	c, BB74_35
+BB74_33:
+	push	bc
+BB74_34:
+	pop	iy
+BB74_35:
+	ld	de, -4
+	jp	BB74_4
+BB74_36:
+	push	de
+	call	_os_FontSelect
+	ld	hl, (ix - 53)
+	pop	de
+BB74_37:
+	ld	sp, ix
+	pop	ix
+	ret
+BB74_38:
+	push	de
+	jp	BB74_2
+	section	.text,"ax",@progbits
+	section	.rodata,"a",@progbits
+	private	JTI74_0
+JTI74_0:
+	dl	BB74_26
+	dl	BB74_28
+	dl	BB74_29
+	dl	BB74_32
+	dl	BB74_36
+	dl	BB74_5
+	dl	BB74_29
+	dl	BB74_32
+	dl	BB74_38
+
+	section	.text,"ax",@progbits
+	private	_ui_println_raw
+_ui_println_raw:
+	call	__frameset0
+	ld	hl, (ix + 6)
+	push	hl
+	call	_os_PutStrFull
+	pop	hl
+	ld	iy, -3145600
+	pop	ix
+	jp	_os_NewLine
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	private	_ui_put_line_at
+_ui_put_line_at:
+	ld	hl, -205
+	call	__frameset
+	ld	hl, (ix + 9)
+	ld	de, 26
+	ld	bc, -193
+	lea	iy, ix
+	add	iy, bc
+	ld	(iy), de
+	lea	de, ix - 59
+	push	ix
+	ld	bc, -190
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+	push	ix
+	ld	bc, -187
+	add	ix, bc
+	lea	de, ix
+	pop	ix
+	push	ix
+	ld	bc, -199
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+	push	de
+	push	hl
+	call	_ui_with_symbols
+	ld	de, -199
+	lea	hl, ix
+	add	hl, de
+	ld	iy, (hl)
+	pop	hl
+	pop	hl
+	ld	bc, 0
+	ld	de, -196
+	lea	hl, ix
+	add	hl, de
+	ld	(hl), bc
+	push	ix
+	ld	de, -202
+	add	ix, de
+	ld	(ix), bc
+	pop	ix
+BB76_1:
+	ld	de, -205
+	lea	hl, ix
+	add	hl, de
+	ld	(hl), bc
+	add	iy, bc
+	ld	c, (iy)
+	ld	a, c
+	or	a, a
+	jp	z, BB76_10
+	ld	de, -202
+	lea	hl, ix
+	add	hl, de
+	ld	hl, (hl)
+	ld	de, 26
+	or	a, a
+	sbc	hl, de
+	jp	nc, BB76_10
+	ld	a, c
+	cp	a, -69
+	jr	nz, BB76_6
+	ld	c, (iy + 1)
+	ld	a, c
+	or	a, a
+	ld	de, -199
+	lea	hl, ix
+	push	af
+	add	hl, de
+	pop	af
+	ld	iy, (hl)
+	ld	(ix - 3), bc
+	push	ix
+	ld	bc, -196
+	push	af
+	add	ix, bc
+	pop	af
+	ld	de, (ix)
+	pop	ix
+	ld	bc, (ix - 3)
+	jr	nz, BB76_7
+	ld	c, -69
+	jr	BB76_9
+BB76_6:
+	ld	de, -199
+	lea	hl, ix
+	add	hl, de
+	ld	iy, (hl)
+	ld	(ix - 3), bc
+	push	ix
+	ld	bc, -196
+	add	ix, bc
+	ld	de, (ix)
+	pop	ix
+	jr	BB76_8
+BB76_7:
+	ld	(ix - 3), bc
+	ld	bc, -205
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	inc	hl
+	push	ix
+	add	ix, bc
+	ld	(ix), hl
+	pop	ix
+	ld	bc, -190
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	add	hl, de
+	inc	de
+	ld	(hl), -69
+BB76_8:
+	ld	bc, (ix - 3)
+BB76_9:
+	ld	(ix - 3), bc
+	ld	bc, -190
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	add	hl, de
+	ld	bc, (ix - 3)
+	ld	(hl), c
+	ld	(ix - 3), de
+	ld	de, -205
+	lea	hl, ix
+	add	hl, de
+	ld	bc, (hl)
+	inc	bc
+	push	ix
+	ld	de, -202
+	add	ix, de
+	ld	hl, (ix)
+	pop	ix
+	inc	hl
+	push	ix
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	ld	de, (ix - 3)
+	inc	de
+	ld	(ix - 3), bc
+	ld	bc, -196
+	lea	hl, ix
+	add	hl, bc
+	ld	(hl), de
+	push	ix
+	ld	de, -193
+	add	ix, de
+	ld	hl, (ix)
+	pop	ix
+	dec	hl
+	push	ix
+	add	ix, de
+	ld	(ix), hl
+	pop	ix
+	ld	bc, (ix - 3)
+	jp	BB76_1
+BB76_10:
+	ld	bc, -190
+	lea	hl, ix
+	add	hl, bc
+	ld	iy, (hl)
+	push	ix
+	ld	bc, -196
+	add	ix, bc
+	ld	de, (ix)
+	pop	ix
+	add	iy, de
+	push	ix
+	ld	bc, -193
+	add	ix, bc
+	ld	de, (ix)
+	pop	ix
+	ld	bc, 0
+BB76_11:
+	push	de
+	pop	hl
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB76_13
+	lea	hl, iy
+	add	hl, bc
+	ld	(hl), 32
+	inc	bc
+	jr	BB76_11
+BB76_13:
+	add	iy, de
+	ld	(iy), 0
+	or	a, a
+	sbc	hl, hl
+	push	hl
+	ld	l, (ix + 6)
+	push	hl
+	call	_os_SetCursorPos
+	pop	hl
+	pop	hl
+	ld	bc, -190
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_os_PutStrLine
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_ui_prompt_int_range
+_ui_prompt_int_range:
+	ld	hl, -38
+	call	__frameset
+	lea	de, ix - 35
+	ld	(ix - 38), de
+BB77_1:
+	ld	hl, 32
+	push	hl
+	push	de
+	ld	hl, (ix + 6)
+	push	hl
+	call	_os_GetStringInput
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	a, (ix - 35)
+	or	a, a
+	jr	z, BB77_7
+	ld	hl, 10
+	push	hl
+	pea	ix - 3
+	ld	hl, (ix - 38)
+	push	hl
+	call	_strtol
+	push	hl
+	pop	de
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, (ix - 3)
+	ld	a, (hl)
+	or	a, a
+	jr	nz, BB77_7
+	bit	0, (ix + 15)
+	jr	z, BB77_5
+	push	de
+	pop	hl
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB77_9
+BB77_5:
+	push	de
+	pop	hl
+	ld	bc, (ix + 9)
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	ld	hl, _.str.6.604
+	jp	m, BB77_8
+	ld	hl, (ix + 12)
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	ld	hl, _.str.6.604
+	jp	p, BB77_10
+	jr	BB77_8
+BB77_7:
+	ld	hl, _.str.5.603
+BB77_8:
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	de, (ix - 38)
+	jr	BB77_1
+BB77_9:
+	ld	de, 0
+BB77_10:
+	ex	de, hl
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_ui_prompt_double
+_ui_prompt_double:
+	ld	hl, -175
+	call	__frameset
+	ld	hl, (ix + 9)
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB78_2
+	ld	(hl), 0
+BB78_2:
+	ld	hl, (ix + 6)
+	lea	de, ix - 41
+	ld	bc, -172
+	lea	iy, ix
+	add	iy, bc
+	ld	(iy), de
+	push	ix
+	ld	bc, -169
+	add	ix, bc
+	lea	de, ix
+	pop	ix
+	push	ix
+	ld	bc, -175
+	add	ix, bc
+	ld	(ix), de
+	pop	ix
+BB78_3:
+	push	de
+	push	hl
+	call	_ui_with_symbols
+	pop	hl
+	pop	hl
+	ld	hl, 32
+	push	hl
+	ld	bc, -172
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	ld	bc, -175
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_os_GetStringInput
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, _.str.7.582
+	push	hl
+	ld	bc, -172
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_strcmp
+	pop	de
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB78_8
+	ld	hl, _.str.8.583
+	push	hl
+	ld	bc, -172
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_strcmp
+	pop	de
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB78_8
+	ld	a, (ix - 41)
+	or	a, a
+	jr	z, BB78_7
+	pea	ix - 9
+	ld	bc, -172
+	lea	hl, ix
+	add	hl, bc
+	ld	hl, (hl)
+	push	hl
+	call	_strtod
+	pop	bc
+	pop	bc
+	ld	iy, (ix - 9)
+	ld	a, (iy)
+	or	a, a
+	jr	z, BB78_11
+BB78_7:
+	ld	hl, _.str.9.607
+	push	hl
+	call	_ui_println
+	pop	hl
+	ld	hl, (ix + 6)
+	ld	bc, -175
+	lea	iy, ix
+	add	iy, bc
+	ld	de, (iy)
+	jp	BB78_3
+BB78_8:
+	ld	hl, (ix + 9)
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	ld	e, 0
+	jr	z, BB78_10
+	ld	(hl), 1
+BB78_10:
+	or	a, a
+	sbc	hl, hl
+BB78_11:
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.rodata,"a",@progbits
+	private	_.str
+_.str:
+	db	"Equation Categories", 0
+
+	section	.rodata,"a",@progbits
+	private	_equation_categories
+_equation_categories:
+	dl	_.str.2.323
+	dl	_.str.3.347
+	dl	_.str.4.418
+	dl	_.str.5.465
+	dl	_.str.8
+	dl	_.str.7.507
+
+	section	.rodata,"a",@progbits
+	private	_equation_table
+_equation_table:
+	dl	_.str.2.323
+	dl	_.str.8.324
+	dl	_.str.9.325
+	dl	_.str.2.323
+	dl	_.str.13.329
+	dl	_.str.14.330
+	dl	_.str.2.323
+	dl	_.str.15.331
+	dl	_.str.16.332
+	dl	_.str.2.323
+	dl	_.str.18.334
+	dl	_.str.19.335
+	dl	_.str.2.323
+	dl	_.str.18
+	dl	_.str.19
+	dl	_.str.2.323
+	dl	_.str.20
+	dl	_.str.21
+	dl	_.str.2.323
+	dl	_.str.21.337
+	dl	_.str.22.338
+	dl	_.str.2.323
+	dl	_.str.24
+	dl	_.str.25
+	dl	_.str.2.323
+	dl	_.str.25.341
+	dl	_.str.26.342
+	dl	_.str.2.323
+	dl	_.str.28
+	dl	_.str.29
+	dl	_.str.2.323
+	dl	_.str.27.343
+	dl	_.str.28.344
+	dl	_.str.2.323
+	dl	_.str.32
+	dl	_.str.33
+	dl	_.str.2.323
+	dl	_.str.34
+	dl	_.str.35
+	dl	_.str.2.323
+	dl	_.str.36
+	dl	_.str.37
+	dl	_.str.3.347
+	dl	_.str.31.348
+	dl	_.str.32.349
+	dl	_.str.3.347
+	dl	_.str.40
+	dl	_.str.41
+	dl	_.str.3.347
+	dl	_.str.36.353
+	dl	_.str.43
+	dl	_.str.3.347
+	dl	_.str.44
+	dl	_.str.45
+	dl	_.str.3.347
+	dl	_.str.46
+	dl	_.str.47
+	dl	_.str.3.347
+	dl	_.str.48
+	dl	_.str.49
+	dl	_.str.3.347
+	dl	_.str.50
+	dl	_.str.51
+	dl	_.str.3.347
+	dl	_.str.52
+	dl	_.str.53
+	dl	_.str.3.347
+	dl	_.str.43.360
+	dl	_.str.44.361
+	dl	_.str.3.347
+	dl	_.str.46.363
+	dl	_.str.47.364
+	dl	_.str.3.347
+	dl	_.str.49.366
+	dl	_.str.50.367
+	dl	_.str.3.347
+	dl	_.str.60
+	dl	_.str.61
+	dl	_.str.3.347
+	dl	_.str.62
+	dl	_.str.63
+	dl	_.str.3.347
+	dl	_.str.64
+	dl	_.str.65
+	dl	_.str.3.347
+	dl	_.str.66
+	dl	_.str.67
+	dl	_.str.3.347
+	dl	_.str.68
+	dl	_.str.69
+	dl	_.str.3.347
+	dl	_.str.70
+	dl	_.str.71
+	dl	_.str.3.347
+	dl	_.str.54.371
+	dl	_.str.55.372
+	dl	_.str.3.347
+	dl	_.str.74
+	dl	_.str.75
+	dl	_.str.3.347
+	dl	_.str.76
+	dl	_.str.77
+	dl	_.str.3.347
+	dl	_.str.78
+	dl	_.str.79
+	dl	_.str.3.347
+	dl	_.str.76.393
+	dl	_.str.55.587
+	dl	_.str.3.347
+	dl	_.str.82
+	dl	_.str.83
+	dl	_.str.3.347
+	dl	_.str.84
+	dl	_.str.85
+	dl	_.str.3.347
+	dl	_.str.86
+	dl	_.str.87
+	dl	_.str.3.347
+	dl	_.str.88
+	dl	_.str.89
+	dl	_.str.3.347
+	dl	_.str.81.398
+	dl	_.str.82.399
+	dl	_.str.3.347
+	dl	_.str.92
+	dl	_.str.93
+	dl	_.str.3.347
+	dl	_.str.94
+	dl	_.str.95
+	dl	_.str.3.347
+	dl	_.str.96
+	dl	_.str.97
+	dl	_.str.3.347
+	dl	_.str.84.401
+	dl	_.str.85.402
+	dl	_.str.3.347
+	dl	_.str.100
+	dl	_.str.101
+	dl	_.str.3.347
+	dl	_.str.87.404
+	dl	_.str.88.405
+	dl	_.str.3.347
+	dl	_.str.104
+	dl	_.str.105
+	dl	_.str.3.347
+	dl	_.str.106
+	dl	_.str.107
+	dl	_.str.3.347
+	dl	_.str.108
+	dl	_.str.109
+	dl	_.str.3.347
+	dl	_.str.110
+	dl	_.str.91.408
+	dl	_.str.3.347
+	dl	_.str.94.411
+	dl	_.str.95.412
+	dl	_.str.3.347
+	dl	_.str.98.415
+	dl	_.str.99.416
+	dl	_.str.3.347
+	dl	_.str.116
+	dl	_.str.117
+	dl	_.str.3.347
+	dl	_.str.118
+	dl	_.str.119
+	dl	_.str.3.347
+	dl	_.str.57.374
+	dl	_.str.56.588
+	dl	_.str.3.347
+	dl	_.str.60.377
+	dl	_.str.123
+	dl	_.str.3.347
+	dl	_.str.63.380
+	dl	_.str.64.381
+	dl	_.str.3.347
+	dl	_.str.126
+	dl	_.str.127
+	dl	_.str.3.347
+	dl	_.str.67.384
+	dl	_.str.68.385
+	dl	_.str.3.347
+	dl	_.str.70.387
+	dl	_.str.71.388
+	dl	_.str.3.347
+	dl	_.str.132
+	dl	_.str.133
+	dl	_.str.4.418
+	dl	_.str.101.419
+	dl	_.str.135
+	dl	_.str.4.418
+	dl	_.str.105.423
+	dl	_.str.137
+	dl	_.str.4.418
+	dl	_.str.138
+	dl	_.str.139
+	dl	_.str.4.418
+	dl	_.str.109.427
+	dl	_.str.141
+	dl	_.str.4.418
+	dl	_.str.142
+	dl	_.str.143
+	dl	_.str.4.418
+	dl	_.str.144
+	dl	_.str.145
+	dl	_.str.4.418
+	dl	_.str.146
+	dl	_.str.147
+	dl	_.str.4.418
+	dl	_.str.112.430
+	dl	_.str.113.431
+	dl	_.str.4.418
+	dl	_.str.116.434
+	dl	_.str.117.435
+	dl	_.str.4.418
+	dl	_.str.152
+	dl	_.str.153
+	dl	_.str.4.418
+	dl	_.str.154
+	dl	_.str.155
+	dl	_.str.4.418
+	dl	_.str.119.437
+	dl	_.str.120.438
+	dl	_.str.4.418
+	dl	_.str.123.441
+	dl	_.str.124.442
+	dl	_.str.4.418
+	dl	_.str.160
+	dl	_.str.127.445
+	dl	_.str.4.418
+	dl	_.str.128.446
+	dl	_.str.129.447
+	dl	_.str.4.418
+	dl	_.str.164
+	dl	_.str.165
+	dl	_.str.4.418
+	dl	_.str.166
+	dl	_.str.167
+	dl	_.str.4.418
+	dl	_.str.168
+	dl	_.str.169
+	dl	_.str.4.418
+	dl	_.str.170
+	dl	_.str.171
+	dl	_.str.4.418
+	dl	_.str.130.448
+	dl	_.str.173
+	dl	_.str.4.418
+	dl	_.str.135.453
+	dl	_.str.136.454
+	dl	_.str.4.418
+	dl	_.str.132.450
+	dl	_.str.133.451
+	dl	_.str.4.418
+	dl	_.str.178
+	dl	_.str.179
+	dl	_.str.4.418
+	dl	_.str.138.456
+	dl	_.str.181
+	dl	_.str.4.418
+	dl	_.str.182
+	dl	_.str.52.584
+	dl	_.str.4.418
+	dl	_.str.145.463
+	dl	_.str.146.464
+	dl	_.str.5.465
+	dl	_.str.60.377
+	dl	_.str.123
+	dl	_.str.5.465
+	dl	_.str.161.480
+	dl	_.str.187
+	dl	_.str.5.465
+	dl	_.str.152.471
+	dl	_.str.189
+	dl	_.str.5.465
+	dl	_.str.147.466
+	dl	_.str.191
+	dl	_.str.5.465
+	dl	_.str.150.469
+	dl	_.str.193
+	dl	_.str.5.465
+	dl	_.str.194
+	dl	_.str.195
+	dl	_.str.5.465
+	dl	_.str.156.475
+	dl	_.str.157.476
+	dl	_.str.5.465
+	dl	_.str.159.478
+	dl	_.str.160.479
+	dl	_.str.8
+	dl	_.str.164.484
+	dl	_.str.165.485
+	dl	_.str.8
+	dl	_.str.167.487
+	dl	_.str.168.488
+	dl	_.str.8
+	dl	_.str.204
+	dl	_.str.205
+	dl	_.str.8
+	dl	_.str.206
+	dl	_.str.170.490
+	dl	_.str.8
+	dl	_.str.173.493
+	dl	_.str.209
+	dl	_.str.8
+	dl	_.str.210
+	dl	_.str.211
+	dl	_.str.8
+	dl	_.str.212
+	dl	_.str.213
+	dl	_.str.8
+	dl	_.str.214
+	dl	_.str.215
+	dl	_.str.8
+	dl	_.str.216
+	dl	_.str.217
+	dl	_.str.8
+	dl	_.str.218
+	dl	_.str.219
+	dl	_.str.8
+	dl	_.str.178.498
+	dl	_.str.221
+	dl	_.str.8
+	dl	_.str.222
+	dl	_.str.91.408
+	dl	_.str.8
+	dl	_.str.223
+	dl	_.str.224
+	dl	_.str.8
+	dl	_.str.225
+	dl	_.str.226
+	dl	_.str.8
+	dl	_.str.182.502
+	dl	_.str.228
+	dl	_.str.7.507
+	dl	_.str.187.508
+	dl	_.str.188.509
+	dl	_.str.7.507
+	dl	_.str.189.510
+	dl	_.str.54.586
+	dl	_.str.7.507
+	dl	_.str.233
+	dl	_.str.234
+	dl	_.str.7.507
+	dl	_.str.191.512
+	dl	_.str.192.513
+	dl	_.str.7.507
+	dl	_.str.194.515
+	dl	_.str.195.516
+	dl	_.str.7.507
+	dl	_.str.196.517
+	dl	_.str.197.518
+	dl	_.str.7.507
+	dl	_.str.241
+	dl	_.str.242
+	dl	_.str.7.507
+	dl	_.str.200.521
+	dl	_.str.201.522
+	dl	_.str.7.507
+	dl	_.str.202.523
+	dl	_.str.203.524
+	dl	_.str.7.507
+	dl	_.str.206.527
+	dl	_.str.248
+
+	section	.rodata,"a",@progbits
+	private	_.str.1
+_.str.1:
+	db	"No equations found.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.2
+_.str.2:
+	db	"Constant Categories", 0
+
+	section	.rodata,"a",@progbits
+	private	_constant_categories
+_constant_categories:
+	dl	_.str.251
+	dl	_.str.252
+	dl	_.str.253
+
+	section	.rodata,"a",@progbits
+	private	_constant_table
+_constant_table:
+	dl	_.str.251
+	dl	_.str.254
+	dl	_.str.255
+	dl	_.str.251
+	dl	_.str.256
+	dl	_.str.257
+	dl	_.str.251
+	dl	_.str.258
+	dl	_.str.259
+	dl	_.str.251
+	dl	_.str.260
+	dl	_.str.261
+	dl	_.str.251
+	dl	_.str.262
+	dl	_.str.263
+	dl	_.str.251
+	dl	_.str.264
+	dl	_.str.263
+	dl	_.str.251
+	dl	_.str.265
+	dl	_.str.266
+	dl	_.str.251
+	dl	_.str.267
+	dl	_.str.268
+	dl	_.str.251
+	dl	_.str.269
+	dl	_.str.270
+	dl	_.str.251
+	dl	_.str.271
+	dl	_.str.272
+	dl	_.str.251
+	dl	_.str.273
+	dl	_.str.274
+	dl	_.str.251
+	dl	_.str.275
+	dl	_.str.276
+	dl	_.str.251
+	dl	_.str.277
+	dl	_.str.278
+	dl	_.str.251
+	dl	_.str.279
+	dl	_.str.280
+	dl	_.str.251
+	dl	_.str.281
+	dl	_.str.282
+	dl	_.str.251
+	dl	_.str.283
+	dl	_.str.284
+	dl	_.str.252
+	dl	_.str.285
+	dl	_.str.286
+	dl	_.str.252
+	dl	_.str.287
+	dl	_.str.288
+	dl	_.str.252
+	dl	_.str.289
+	dl	_.str.290
+	dl	_.str.252
+	dl	_.str.291
+	dl	_.str.292
+	dl	_.str.253
+	dl	_.str.293
+	dl	_.str.294
+	dl	_.str.253
+	dl	_.str.295
+	dl	_.str.296
+	dl	_.str.253
+	dl	_.str.60.377
+	dl	_.str.297
+	dl	_.str.253
+	dl	_.str.298
+	dl	_.str.299
+	dl	_.str.253
+	dl	_.str.300
+	dl	_.str.301
+
+	section	.rodata,"a",@progbits
+	private	_.str.3
+_.str.3:
+	db	"No constants found.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.8
+_.str.8:
+	db	"Waves, Sound, and Optics", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.18
+_.str.18:
+	db	"Arc Length", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.19
+_.str.19:
+	db	"s = r*theta", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.20
+_.str.20:
+	db	"Rectangular Solid Volume", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.21
+_.str.21:
+	db	"V = l*w*h", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.24
+_.str.24:
+	db	"Cylinder Surface Area", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.25
+_.str.25:
+	db	"S = 2*pi*r*l + 2*pi*r^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.28
+_.str.28:
+	db	"Sphere Surface Area", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.29
+_.str.29:
+	db	"S = 4*pi*r^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.32
+_.str.32:
+	db	"Sine", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.33
+_.str.33:
+	db	"sin(theta) = a/c", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.34
+_.str.34:
+	db	"Cosine", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.35
+_.str.35:
+	db	"cos(theta) = b/c", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.36
+_.str.36:
+	db	"Tangent", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.37
+_.str.37:
+	db	"tan(theta) = a/b", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.40
+_.str.40:
+	db	"Linear Position", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.41
+_.str.41:
+	db	"x = x0 + v0*t + 0.5*a*t^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.43
+_.str.43:
+	db	"v^2 = v0^2 + 2*a*(x-x0)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.44
+_.str.44:
+	db	"Center of Mass Position", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.45
+_.str.45:
+	db	"x_cm = sum(m_i*x_i) / sum(m_i)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.46
+_.str.46:
+	db	"System Acceleration", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.47
+_.str.47:
+	db	"a_sys = F_net / m_sys", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.48
+_.str.48:
+	db	"Gravitational Force", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.49
+_.str.49:
+	db	"|Fg| = G*m1*m2/r^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.50
+_.str.50:
+	db	"Friction Limit", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.51
+_.str.51:
+	db	"|Ff| <= mu*|Fn|", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.52
+_.str.52:
+	db	"Hooke's Law", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.53
+_.str.53:
+	db	"Fs = -k*dx", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.60
+_.str.60:
+	db	"Work-Energy Theorem", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.61
+_.str.61:
+	db	"DeltaK = sum(W_i) = sum(F_i*d_i)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.62
+_.str.62:
+	db	"Spring Potential", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.63
+_.str.63:
+	db	"DeltaU_s = 0.5*k*(dx)^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.64
+_.str.64:
+	db	"Gravitational Potential", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.65
+_.str.65:
+	db	"U_G = -G*m1*m2/r", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.66
+_.str.66:
+	db	"Gravitational Potential Change", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.67
+_.str.67:
+	db	"DeltaU_g = m*g*Deltay", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.68
+_.str.68:
+	db	"Average Power", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.69
+_.str.69:
+	db	"P_avg = W/Deltat = DeltaE/Deltat", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.70
+_.str.70:
+	db	"Instantaneous Power", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.71
+_.str.71:
+	db	"P_inst = F*v*cos(theta)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.74
+_.str.74:
+	db	"Net Force", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.75
+_.str.75:
+	db	"F_net = Deltap/Deltat = m*Delta v/Deltat = m*a", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.76
+_.str.76:
+	db	"Impulse", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.77
+_.str.77:
+	db	"J = F_avg*Deltat = Deltap", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.78
+_.str.78:
+	db	"Center of Mass Velocity", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.79
+_.str.79:
+	db	"v_cm = sum(p_i)/sum(m_i)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.82
+_.str.82:
+	db	"Angular Position", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.83
+_.str.83:
+	db	"theta = theta0 + omega0*t + 0.5*alpha*t^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.84
+_.str.84:
+	db	"Angular Kinematics", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.85
+_.str.85:
+	db	"omega^2 = omega0^2 + 2*alpha*(theta-theta0)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.86
+_.str.86:
+	db	"Tangential Speed", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.87
+_.str.87:
+	db	"v = r*omega", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.88
+_.str.88:
+	db	"Tangential Acceleration", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.89
+_.str.89:
+	db	"a_t = r*alpha", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.92
+_.str.92:
+	db	"Rotational Inertia", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.93
+_.str.93:
+	db	"I = sum(m_i*r_i^2)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.94
+_.str.94:
+	db	"Parallel Axis", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.95
+_.str.95:
+	db	"I' = I_cm + M*d^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.96
+_.str.96:
+	db	"Angular Acceleration", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.97
+_.str.97:
+	db	"alpha_sys = tau_net/I_sys", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.100
+_.str.100:
+	db	"Rotational Work", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.101
+_.str.101:
+	db	"W = tau*Delta theta", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.104
+_.str.104:
+	db	"Particle Angular Momentum", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.105
+_.str.105:
+	db	"L = r*m*v*sin(theta)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.106
+_.str.106:
+	db	"Angular Impulse", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.107
+_.str.107:
+	db	"DeltaL = tau*Deltat", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.108
+_.str.108:
+	db	"CM Angular Displacement", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.109
+_.str.109:
+	db	"Delta x_cm = r*Delta theta", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.110
+_.str.110:
+	db	"Period and Frequency", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.116
+_.str.116:
+	db	"SHM Position Cos", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.117
+_.str.117:
+	db	"x = A*cos(2*pi*f*t)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.118
+_.str.118:
+	db	"SHM Position Sin", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.119
+_.str.119:
+	db	"x = A*sin(2*pi*f*t)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.123
+_.str.123:
+	db	"P = F_perp/A", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.126
+_.str.126:
+	db	"Gauge Pressure", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.127
+_.str.127:
+	db	"P_gauge = rho*g*h", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.132
+_.str.132:
+	db	"Bernoulli Equation", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.133
+_.str.133:
+	db	"P1 + rho*g*y1 + 0.5*rho*v1^2 = P2 + rho*g*y2 + 0.5*rho*v2^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.135
+_.str.135:
+	db	"|Fe| = (1/(4*pi*eps0))*|q1*q2|/r^2 = k*|q1*q2|/r^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.137
+_.str.137:
+	db	"E = Fe/q", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.138
+_.str.138:
+	db	"Point Charge Field", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.139
+_.str.139:
+	db	"|E| = (1/(4*pi*eps0))*|q|/r^2 = k*|q|/r^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.141
+_.str.141:
+	db	"U_E = (1/(4*pi*eps0))*q1*q2/r = k*q1*q2/r", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.142
+_.str.142:
+	db	"Potential Energy Change", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.143
+_.str.143:
+	db	"DeltaU_E = q*DeltaV", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.144
+_.str.144:
+	db	"Electric Potential (many charges)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.145
+_.str.145:
+	db	"V = (1/(4*pi*eps0))*sum(q_i/r_i)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.146
+_.str.146:
+	db	"Field from Potential Gradient", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.147
+_.str.147:
+	db	"|E| = |DeltaV|/|Deltar|", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.152
+_.str.152:
+	db	"Field in Capacitor", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.153
+_.str.153:
+	db	"E_c = Q/(kappa*eps0*A)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.154
+_.str.154:
+	db	"Capacitor Energy", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.155
+_.str.155:
+	db	"U_c = 0.5*Q*DeltaV", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.160
+_.str.160:
+	db	"Electric Power", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.164
+_.str.164:
+	db	"Resistors in Series", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.165
+_.str.165:
+	db	"R_eq,s = sum(R_i)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.166
+_.str.166:
+	db	"Resistors in Parallel", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.167
+_.str.167:
+	db	"1/R_eq,p = sum(1/R_i)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.168
+_.str.168:
+	db	"Capacitors in Series", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.169
+_.str.169:
+	db	"1/C_eq,s = sum(1/C_i)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.170
+_.str.170:
+	db	"Capacitors in Parallel", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.171
+_.str.171:
+	db	"C_eq,p = sum(C_i)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.173
+_.str.173:
+	db	"tau = R_eq*C_eq", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.178
+_.str.178:
+	db	"Magnetic Force on Wire", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.179
+_.str.179:
+	db	"F_B = I*l*B*sin(theta)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.181
+_.str.181:
+	db	"Phi_B = B*A*cos(theta)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.182
+_.str.182:
+	db	"Faraday's Law (magnitude)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.187
+_.str.187:
+	db	"K_avg = (3/2)*k_B*T = (1/2)*m*v_rms^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.189
+_.str.189:
+	db	"Q/Deltat = k*A*DeltaT/L", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.191
+_.str.191:
+	db	"P*V = n*R*T = N*k_B*T", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.193
+_.str.193:
+	db	"U = (3/2)*n*R*T = (3/2)*N*k_B*T", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.194
+_.str.194:
+	db	"Work by Gas", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.195
+_.str.195:
+	db	"W = -P*DeltaV", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.204
+_.str.204:
+	db	"Snell's Law", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.205
+_.str.205:
+	db	"n1*sin(theta1) = n2*sin(theta2)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.206
+_.str.206:
+	db	"Thin Lens / Mirror", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.209
+_.str.209:
+	db	"|M| = |h_i/h_o| = |s_i/s_o|", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.210
+_.str.210:
+	db	"Grating Path Difference", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.211
+_.str.211:
+	db	"DeltaD = m*lambda", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.212
+_.str.212:
+	db	"Path Difference", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.213
+_.str.213:
+	db	"DeltaD = a*sin(theta)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.214
+_.str.214:
+	db	"Single Slit Minima", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.215
+_.str.215:
+	db	"a*(y_min/L) ~= m*lambda", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.216
+_.str.216:
+	db	"Double Slit Difference", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.217
+_.str.217:
+	db	"DeltaD = d*sin(theta)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.218
+_.str.218:
+	db	"Double Slit Maxima", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.219
+_.str.219:
+	db	"d*(y_max/L) ~= m*lambda", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.221
+_.str.221:
+	db	"v_string = sqrt(F_T/(m/l))", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.222
+_.str.222:
+	db	"Period", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.223
+_.str.223:
+	db	"SHM in Time", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.224
+_.str.224:
+	db	"x(t) = A*cos(omega*t) = A*cos(2*pi*f*t)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.225
+_.str.225:
+	db	"SHM in Space", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.226
+_.str.226:
+	db	"y(x) = A*cos(2*pi*x/lambda)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.228
+_.str.228:
+	db	"|f_beat| = |f1 - f2|", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.233
+_.str.233:
+	db	"Photon Wavelength", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.234
+_.str.234:
+	db	"lambda = c/f", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.241
+_.str.241:
+	db	"Compton Shift", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.242
+_.str.242:
+	db	"Delta lambda = (h/(m_e*c))*(1-cos(theta))", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.248
+_.str.248:
+	db	"lambda = ln(2)/t_1/2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.250
+_.str.250:
+	db	"--------------", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.251
+_.str.251:
+	db	"Fundamental Constants", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.252
+_.str.252:
+	db	"Gravity and Atmosphere", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.253
+_.str.253:
+	db	"Conversion Factors", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.254
+_.str.254:
+	db	"Avogadro Number (N0)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.255
+_.str.255:
+	db	"6.02e23 1/mol", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.256
+_.str.256:
+	db	"Gas Constant (R)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.257
+_.str.257:
+	db	"8.31 J/(mol*K)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.258
+_.str.258:
+	db	"Boltzmann Constant (k_B)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.259
+_.str.259:
+	db	"1.38e-23 J/K", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.260
+_.str.260:
+	db	"Coulomb Constant (k)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.261
+_.str.261:
+	db	"9.0e9 N*m^2/C^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.262
+_.str.262:
+	db	"Proton Mass (m_p)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.263
+_.str.263:
+	db	"1.67e-27 kg", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.264
+_.str.264:
+	db	"Neutron Mass (m_n)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.265
+_.str.265:
+	db	"Electron Mass (m_e)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.266
+_.str.266:
+	db	"9.11e-31 kg", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.267
+_.str.267:
+	db	"Elementary Charge (e)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.268
+_.str.268:
+	db	"1.60e-19 C", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.269
+_.str.269:
+	db	"Vacuum Permittivity (eps0)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.270
+_.str.270:
+	db	"8.85e-12 C^2/(N*m^2)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.271
+_.str.271:
+	db	"Vacuum Permeability (mu0)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.272
+_.str.272:
+	db	"4*pi*1e-7 (T*m)/A", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.273
+_.str.273:
+	db	"Planck Constant (h)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.274
+_.str.274:
+	db	"6.63e-34 J*s", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.275
+_.str.275:
+	db	"hc", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.276
+_.str.276:
+	db	"1.99e-25 J*m = 1240 eV*nm", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.277
+_.str.277:
+	db	"Speed of Light (c)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.278
+_.str.278:
+	db	"3.00e8 m/s", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.279
+_.str.279:
+	db	"Wien Constant (b)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.280
+_.str.280:
+	db	"2.90e-3 m*K", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.281
+_.str.281:
+	db	"Stefan-Boltzmann (sigma)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.282
+_.str.282:
+	db	"5.67e-8 W/(m^2*K^4)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.283
+_.str.283:
+	db	"Atomic Mass Unit (1u)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.284
+_.str.284:
+	db	"1.66e-27 kg = 931 MeV/c^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.285
+_.str.285:
+	db	"Gravitational Constant (G)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.286
+_.str.286:
+	db	"6.67e-11 N*m^2/kg^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.287
+_.str.287:
+	db	"Earth gravity (g)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.288
+_.str.288:
+	db	"9.8 m/s^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.289
+_.str.289:
+	db	"Earth field strength", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.290
+_.str.290:
+	db	"9.8 N/kg", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.291
+_.str.291:
+	db	"Standard atmosphere", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.292
+_.str.292:
+	db	"1 atm = 1.0e5 Pa", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.293
+_.str.293:
+	db	"Energy", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.294
+_.str.294:
+	db	"1 eV = 1.60e-19 J", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.295
+_.str.295:
+	db	"Length", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.296
+_.str.296:
+	db	"1 nm = 1e-9 m", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.297
+_.str.297:
+	db	"1 atm = 101325 Pa (exact)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.298
+_.str.298:
+	db	"Angle", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.299
+_.str.299:
+	db	"pi rad = 180 deg", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.300
+_.str.300:
+	db	"Speed", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.301
+_.str.301:
+	db	"1 m/s = 3.6 km/h", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.303
+_.str.303:
+	db	"---------------", 0
+
+	section	.rodata,"a",@progbits
+	private	_main.main_menu
+_main.main_menu:
+	dl	_.str.304
+	dl	_.str.1.305
+	dl	_.str.2.306
+	dl	_.str.3.307
+	dl	_.str.4.308
+	dl	_.str.5.309
+
+	section	.rodata,"a",@progbits
+	private	_.str.304
+_.str.304:
+	db	"Equation Solver", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.1.305
+_.str.1.305:
+	db	"Equation Viewer", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.2.306
+_.str.2.306:
+	db	"Constant Viewer", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.3.307
+_.str.3.307:
+	db	"Symbol Debug Viewer", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.4.308
+_.str.4.308:
+	db	"About", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.5.309
+_.str.5.309:
+	db	"Exit", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.6.1
+_.str.6.1:
+	db	"Physics Solver", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.7.2
+_.str.7.2:
+	db	"TI-84 Physics Solver", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.8.3
+_.str.8.3:
+	db	"--------------------", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.9.4
+_.str.9.4:
+	db	"- Equation solver", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.10.5
+_.str.10.5:
+	db	"- Equation viewer", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.11.6
+_.str.11.6:
+	db	"- Constant viewer", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.12.7
+_.str.12.7:
+	db	"Use Up/Down in menus.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.13.8
+_.str.13.8:
+	db	"Press Enter to pick.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.14.9
+_.str.14.9:
+	db	"Press Clear to go back.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.15.10
+_.str.15.10:
+	db	"Type q to cancel number", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.16.11
+_.str.16.11:
+	db	"entry in solver mode.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.312
+_.str.312:
+	db	"Solver Categories", 0
+
+	section	.rodata,"a",@progbits
+	private	_solver_categories
+_solver_categories:
+	dl	_.str.2.323
+	dl	_.str.3.347
+	dl	_.str.4.418
+	dl	_.str.5.465
+	dl	_.str.6.483
+	dl	_.str.7.507
+
+	section	.rodata,"a",@progbits
+	private	_solver_table
+_solver_table:
+	dl	_.str.2.323
+	dl	_.str.8.324
+	dl	_.str.9.325
+	db	3
+	dl	_.str.10.326
+	dl	_.str.11.327
+	dl	_.str.12.328
+	dl	0
+	dl	0
+	dl	_solve_rectangle_area
+	dl	_.str.2.323
+	dl	_.str.13.329
+	dl	_.str.14.330
+	db	3
+	dl	_.str.10.326
+	dl	_.str.11.327
+	dl	_.str.12.328
+	dl	0
+	dl	0
+	dl	_solve_triangle_area
+	dl	_.str.2.323
+	dl	_.str.15.331
+	dl	_.str.16.332
+	db	2
+	dl	_.str.10.326
+	dl	_.str.17.333
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_circle_area
+	dl	_.str.2.323
+	dl	_.str.18.334
+	dl	_.str.19.335
+	db	2
+	dl	_.str.20.336
+	dl	_.str.17.333
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_circle_circumference
+	dl	_.str.2.323
+	dl	_.str.21.337
+	dl	_.str.22.338
+	db	3
+	dl	_.str.23.339
+	dl	_.str.17.333
+	dl	_.str.24.340
+	dl	0
+	dl	0
+	dl	_solve_cylinder_volume
+	dl	_.str.2.323
+	dl	_.str.25.341
+	dl	_.str.26.342
+	db	2
+	dl	_.str.23.339
+	dl	_.str.17.333
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_sphere_volume
+	dl	_.str.2.323
+	dl	_.str.27.343
+	dl	_.str.28.344
+	db	3
+	dl	_.str.29.345
+	dl	_.str.11.327
+	dl	_.str.30.346
+	dl	0
+	dl	0
+	dl	_solve_right_triangle
+	dl	_.str.3.347
+	dl	_.str.31.348
+	dl	_.str.32.349
+	db	4
+	dl	_.str.33.350
+	dl	_.str.34.351
+	dl	_.str.29.345
+	dl	_.str.35.352
+	dl	0
+	dl	_solve_velocity_linear
+	dl	_.str.3.347
+	dl	_.str.36.353
+	dl	_.str.37.354
+	db	4
+	dl	_.str.33.350
+	dl	_.str.34.351
+	dl	_.str.29.345
+	dl	_.str.38.355
+	dl	0
+	dl	_solve_velocity_squared
+	dl	_.str.3.347
+	dl	_.str.39.356
+	dl	_.str.40.357
+	db	3
+	dl	_.str.41.358
+	dl	_.str.42.359
+	dl	_.str.29.345
+	dl	0
+	dl	0
+	dl	_solve_newton_second
+	dl	_.str.3.347
+	dl	_.str.43.360
+	dl	_.str.44.361
+	db	3
+	dl	_.str.45.362
+	dl	_.str.33.350
+	dl	_.str.17.333
+	dl	0
+	dl	0
+	dl	_solve_centripetal
+	dl	_.str.3.347
+	dl	_.str.46.363
+	dl	_.str.47.364
+	db	3
+	dl	_.str.48.365
+	dl	_.str.42.359
+	dl	_.str.33.350
+	dl	0
+	dl	0
+	dl	_solve_kinetic_energy
+	dl	_.str.3.347
+	dl	_.str.49.366
+	dl	_.str.50.367
+	db	4
+	dl	_.str.51.368
+	dl	_.str.41.358
+	dl	_.str.52.369
+	dl	_.str.53.370
+	dl	0
+	dl	_solve_work
+	dl	_.str.3.347
+	dl	_.str.54.371
+	dl	_.str.55.372
+	db	3
+	dl	_.str.56.373
+	dl	_.str.42.359
+	dl	_.str.33.350
+	dl	0
+	dl	0
+	dl	_solve_momentum
+	dl	_.str.3.347
+	dl	_.str.57.374
+	dl	_.str.56.588
+	db	3
+	dl	_.str.35.553
+	dl	_.str.42.359
+	dl	_.str.23.339
+	dl	0
+	dl	0
+	dl	_solve_density
+	dl	_.str.3.347
+	dl	_.str.60.377
+	dl	_.str.61.378
+	db	3
+	dl	_.str.62.379
+	dl	_.str.41.358
+	dl	_.str.10.326
+	dl	0
+	dl	0
+	dl	_solve_pressure
+	dl	_.str.3.347
+	dl	_.str.63.380
+	dl	_.str.64.381
+	db	5
+	dl	_.str.62.379
+	dl	_.str.65.382
+	dl	_.str.35.553
+	dl	_.str.66.383
+	dl	_.str.12.328
+	dl	_solve_fluid_pressure
+	dl	_.str.3.347
+	dl	_.str.67.384
+	dl	_.str.68.385
+	db	4
+	dl	_.str.69.386
+	dl	_.str.35.553
+	dl	_.str.23.339
+	dl	_.str.66.383
+	dl	0
+	dl	_solve_buoyant
+	dl	_.str.3.347
+	dl	_.str.70.387
+	dl	_.str.71.388
+	db	4
+	dl	_.str.72.389
+	dl	_.str.73.390
+	dl	_.str.74.391
+	dl	_.str.75.392
+	dl	0
+	dl	_solve_continuity
+	dl	_.str.3.347
+	dl	_.str.76.393
+	dl	_.str.55.587
+	db	4
+	dl	_.str.23.541
+	dl	_.str.79.396
+	dl	_.str.25.543
+	dl	_.str.35.352
+	dl	0
+	dl	_solve_omega_linear
+	dl	_.str.3.347
+	dl	_.str.81.398
+	dl	_.str.82.399
+	db	4
+	dl	_.str.33.551
+	dl	_.str.17.333
+	dl	_.str.41.358
+	dl	_.str.53.370
+	dl	0
+	dl	_solve_torque
+	dl	_.str.3.347
+	dl	_.str.84.401
+	dl	_.str.85.402
+	db	3
+	dl	_.str.48.365
+	dl	_.str.86.403
+	dl	_.str.23.541
+	dl	0
+	dl	0
+	dl	_solve_rotational_ke
+	dl	_.str.3.347
+	dl	_.str.87.404
+	dl	_.str.88.405
+	db	3
+	dl	_.str.89.406
+	dl	_.str.86.403
+	dl	_.str.23.541
+	dl	0
+	dl	0
+	dl	_solve_angular_momentum
+	dl	_.str.3.347
+	dl	_.str.90.407
+	dl	_.str.91.408
+	db	2
+	dl	_.str.92.409
+	dl	_.str.93.410
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_period_frequency
+	dl	_.str.3.347
+	dl	_.str.94.411
+	dl	_.str.95.412
+	db	3
+	dl	_.str.96.413
+	dl	_.str.42.359
+	dl	_.str.97.414
+	dl	0
+	dl	0
+	dl	_solve_spring_period
+	dl	_.str.3.347
+	dl	_.str.98.415
+	dl	_.str.99.416
+	db	3
+	dl	_.str.100.417
+	dl	_.str.24.340
+	dl	_.str.66.383
+	dl	0
+	dl	0
+	dl	_solve_pendulum_period
+	dl	_.str.4.418
+	dl	_.str.101.419
+	dl	_.str.102.420
+	db	4
+	dl	_.str.41.358
+	dl	_.str.103.421
+	dl	_.str.104.422
+	dl	_.str.17.333
+	dl	0
+	dl	_solve_coulomb_force
+	dl	_.str.4.418
+	dl	_.str.105.423
+	dl	_.str.106.424
+	db	3
+	dl	_.str.107.425
+	dl	_.str.41.358
+	dl	_.str.7.582
+	dl	0
+	dl	0
+	dl	_solve_electric_field
+	dl	_.str.4.418
+	dl	_.str.109.427
+	dl	_.str.110.428
+	db	4
+	dl	_.str.111.429
+	dl	_.str.103.421
+	dl	_.str.104.422
+	dl	_.str.17.333
+	dl	0
+	dl	_solve_potential_energy
+	dl	_.str.4.418
+	dl	_.str.112.430
+	dl	_.str.113.431
+	db	3
+	dl	_.str.20.336
+	dl	_.str.8.583
+	dl	_.str.115.433
+	dl	0
+	dl	0
+	dl	_solve_capacitance
+	dl	_.str.4.418
+	dl	_.str.116.434
+	dl	_.str.117.435
+	db	4
+	dl	_.str.20.336
+	dl	_.str.118.436
+	dl	_.str.10.326
+	dl	_.str.52.369
+	dl	0
+	dl	_solve_parallel_plate
+	dl	_.str.4.418
+	dl	_.str.119.437
+	dl	_.str.120.438
+	db	3
+	dl	_.str.86.403
+	dl	_.str.121.439
+	dl	_.str.122.440
+	dl	0
+	dl	0
+	dl	_solve_current
+	dl	_.str.4.418
+	dl	_.str.123.441
+	dl	_.str.124.442
+	db	4
+	dl	_.str.125.443
+	dl	_.str.35.553
+	dl	_.str.24.340
+	dl	_.str.10.326
+	dl	0
+	dl	_solve_resistance
+	dl	_.str.4.418
+	dl	_.str.126.444
+	dl	_.str.127.445
+	db	3
+	dl	_.str.62.379
+	dl	_.str.86.403
+	dl	_.str.115.433
+	dl	0
+	dl	0
+	dl	_solve_power_iv
+	dl	_.str.4.418
+	dl	_.str.128.446
+	dl	_.str.129.447
+	db	3
+	dl	_.str.86.403
+	dl	_.str.115.433
+	dl	_.str.125.443
+	dl	0
+	dl	0
+	dl	_solve_ohms_law
+	dl	_.str.4.418
+	dl	_.str.130.448
+	dl	_.str.131.449
+	db	3
+	dl	_.str.33.551
+	dl	_.str.125.443
+	dl	_.str.20.336
+	dl	0
+	dl	0
+	dl	_solve_rc_tau
+	dl	_.str.4.418
+	dl	_.str.132.450
+	dl	_.str.133.451
+	db	3
+	dl	_.str.134.452
+	dl	_.str.86.403
+	dl	_.str.17.333
+	dl	0
+	dl	0
+	dl	_solve_wire_field
+	dl	_.str.4.418
+	dl	_.str.135.453
+	dl	_.str.136.454
+	db	5
+	dl	_.str.137.455
+	dl	_.str.7.582
+	dl	_.str.33.350
+	dl	_.str.134.452
+	dl	_.str.53.370
+	dl	_solve_charge_magnetic_force
+	dl	_.str.4.418
+	dl	_.str.138.456
+	dl	_.str.139.457
+	db	4
+	dl	_.str.38.556
+	dl	_.str.134.452
+	dl	_.str.10.326
+	dl	_.str.53.370
+	dl	0
+	dl	_solve_flux
+	dl	_.str.4.418
+	dl	_.str.141.459
+	dl	_.str.142.460
+	db	3
+	dl	_.str.143.461
+	dl	_.str.144.462
+	dl	_.str.122.440
+	dl	0
+	dl	0
+	dl	_solve_faraday
+	dl	_.str.4.418
+	dl	_.str.145.463
+	dl	_.str.146.464
+	db	4
+	dl	_.str.143.461
+	dl	_.str.134.452
+	dl	_.str.24.340
+	dl	_.str.33.350
+	dl	0
+	dl	_solve_motional_emf
+	dl	_.str.5.465
+	dl	_.str.147.466
+	dl	_.str.148.467
+	db	4
+	dl	_.str.62.379
+	dl	_.str.23.339
+	dl	_.str.149.468
+	dl	_.str.92.409
+	dl	0
+	dl	_solve_ideal_gas
+	dl	_.str.5.465
+	dl	_.str.150.469
+	dl	_.str.151.470
+	db	3
+	dl	_.str.111.429
+	dl	_.str.149.468
+	dl	_.str.92.409
+	dl	0
+	dl	0
+	dl	_solve_internal_energy
+	dl	_.str.5.465
+	dl	_.str.152.471
+	dl	_.str.153.472
+	db	5
+	dl	_.str.154.473
+	dl	_.str.97.414
+	dl	_.str.10.326
+	dl	_.str.155.474
+	dl	_.str.89.406
+	dl	_solve_heat_transfer
+	dl	_.str.5.465
+	dl	_.str.156.475
+	dl	_.str.157.476
+	db	3
+	dl	_.str.158.477
+	dl	_.str.8.583
+	dl	_.str.51.368
+	dl	0
+	dl	0
+	dl	_solve_first_law
+	dl	_.str.5.465
+	dl	_.str.159.478
+	dl	_.str.160.479
+	db	4
+	dl	_.str.8.583
+	dl	_.str.42.359
+	dl	_.str.30.346
+	dl	_.str.155.474
+	dl	0
+	dl	_solve_specific_heat
+	dl	_.str.5.465
+	dl	_.str.161.480
+	dl	_.str.162.481
+	db	2
+	dl	_.str.163.482
+	dl	_.str.92.409
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_particle_kinetic
+	dl	_.str.6.483
+	dl	_.str.164.484
+	dl	_.str.165.485
+	db	3
+	dl	_.str.21.539
+	dl	_.str.33.350
+	dl	_.str.93.410
+	dl	0
+	dl	0
+	dl	_solve_wave_speed
+	dl	_.str.6.483
+	dl	_.str.167.487
+	dl	_.str.168.488
+	db	2
+	dl	_.str.149.468
+	dl	_.str.33.350
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_refractive_index
+	dl	_.str.6.483
+	dl	_.str.169.489
+	dl	_.str.170.490
+	db	3
+	dl	_.str.171.491
+	dl	_.str.172.492
+	dl	_.str.93.410
+	dl	0
+	dl	0
+	dl	_solve_lens
+	dl	_.str.6.483
+	dl	_.str.173.493
+	dl	_.str.174.494
+	db	3
+	dl	_.str.175.495
+	dl	_.str.171.491
+	dl	_.str.172.492
+	dl	0
+	dl	0
+	dl	_solve_magnification
+	dl	_.str.6.483
+	dl	_.str.176.496
+	dl	_.str.177.497
+	db	4
+	dl	_.str.52.369
+	dl	_.str.53.370
+	dl	_.str.42.359
+	dl	_.str.21.539
+	dl	0
+	dl	_solve_diffraction
+	dl	_.str.6.483
+	dl	_.str.178.498
+	dl	_.str.179.499
+	db	3
+	dl	_.str.33.350
+	dl	_.str.180.500
+	dl	_.str.39.557
+	dl	0
+	dl	0
+	dl	_solve_string_speed
+	dl	_.str.6.483
+	dl	_.str.182.502
+	dl	_.str.183.503
+	db	3
+	dl	_.str.184.504
+	dl	_.str.185.505
+	dl	_.str.186.506
+	dl	0
+	dl	0
+	dl	_solve_beat_frequency
+	dl	_.str.7.507
+	dl	_.str.187.508
+	dl	_.str.188.509
+	db	2
+	dl	_.str.107.425
+	dl	_.str.93.410
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_photon_energy
+	dl	_.str.7.507
+	dl	_.str.189.510
+	dl	_.str.54.586
+	db	2
+	dl	_.str.21.539
+	dl	_.str.56.373
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_debroglie
+	dl	_.str.7.507
+	dl	_.str.191.512
+	dl	_.str.192.513
+	db	2
+	dl	_.str.193.514
+	dl	_.str.92.409
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_wien_peak
+	dl	_.str.7.507
+	dl	_.str.194.515
+	dl	_.str.195.516
+	db	3
+	dl	_.str.62.379
+	dl	_.str.10.326
+	dl	_.str.92.409
+	dl	0
+	dl	0
+	dl	_solve_blackbody_power
+	dl	_.str.7.507
+	dl	_.str.196.517
+	dl	_.str.197.518
+	db	3
+	dl	_.str.198.519
+	dl	_.str.93.410
+	dl	_.str.37.555
+	dl	0
+	dl	0
+	dl	_solve_photoelectric
+	dl	_.str.7.507
+	dl	_.str.200.521
+	dl	_.str.201.522
+	db	2
+	dl	_.str.107.425
+	dl	_.str.42.359
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_mass_energy
+	dl	_.str.7.507
+	dl	_.str.202.523
+	dl	_.str.203.524
+	db	4
+	dl	_.str.204.525
+	dl	_.str.205.526
+	dl	_.str.21.539
+	dl	_.str.35.352
+	dl	0
+	dl	_solve_decay
+	dl	_.str.7.507
+	dl	_.str.206.527
+	dl	_.str.207.528
+	db	2
+	dl	_.str.21.539
+	dl	_.str.208.529
+	dl	0
+	dl	0
+	dl	0
+	dl	_solve_half_life
+
+	section	.rodata,"a",@progbits
+	private	_.str.1.313
+_.str.1.313:
+	db	"No solver equations.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.2.323
+_.str.2.323:
+	db	"Geometry and Trigonometry", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.3.347
+_.str.3.347:
+	db	"Mechanics and Fluids", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.4.418
+_.str.4.418:
+	db	"Electricity and Magnetism", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.5.465
+_.str.5.465:
+	db	"Thermal Physics", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.6.483
+_.str.6.483:
+	db	"Waves and Optics", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.7.507
+_.str.7.507:
+	db	"Modern Physics", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.8.324
+_.str.8.324:
+	db	"Rectangle Area", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.9.325
+_.str.9.325:
+	db	"A = b*h", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.10.326
+_.str.10.326:
+	db	"A", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.11.327
+_.str.11.327:
+	db	"b", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.12.328
+_.str.12.328:
+	db	"h", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.13.329
+_.str.13.329:
+	db	"Triangle Area", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.14.330
+_.str.14.330:
+	db	"A = 0.5*b*h", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.15.331
+_.str.15.331:
+	db	"Circle Area", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.16.332
+_.str.16.332:
+	db	"A = pi*r^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.17.333
+_.str.17.333:
+	db	"r", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.18.334
+_.str.18.334:
+	db	"Circle Circumference", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.19.335
+_.str.19.335:
+	db	"C = 2*pi*r", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.20.336
+_.str.20.336:
+	db	"C", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.21.337
+_.str.21.337:
+	db	"Cylinder Volume", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.22.338
+_.str.22.338:
+	db	"V = pi*r^2*l", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.23.339
+_.str.23.339:
+	db	"V", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.24.340
+_.str.24.340:
+	db	"l", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.25.341
+_.str.25.341:
+	db	"Sphere Volume", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.26.342
+_.str.26.342:
+	db	"V = (4/3)*pi*r^3", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.27.343
+_.str.27.343:
+	db	"Right Triangle", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.28.344
+_.str.28.344:
+	db	"a^2 + b^2 = c^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.29.345
+_.str.29.345:
+	db	"a", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.30.346
+_.str.30.346:
+	db	"c", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.31.348
+_.str.31.348:
+	db	"Linear Velocity", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.32.349
+_.str.32.349:
+	db	"v = v0 + a*t", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.33.350
+_.str.33.350:
+	db	"v", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.34.351
+_.str.34.351:
+	db	"v0", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.35.352
+_.str.35.352:
+	db	"t", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.36.353
+_.str.36.353:
+	db	"Kinematic Relation", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.37.354
+_.str.37.354:
+	db	"v^2 = v0^2 + 2*a*Dx", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.38.355
+_.str.38.355:
+	db	"Dx", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.39.356
+_.str.39.356:
+	db	"Newton's 2nd Law", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.40.357
+_.str.40.357:
+	db	"F = m*a", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.41.358
+_.str.41.358:
+	db	"F", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.42.359
+_.str.42.359:
+	db	"m", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.43.360
+_.str.43.360:
+	db	"Centripetal Acceleration", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.44.361
+_.str.44.361:
+	db	"a_c = v^2/r", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.45.362
+_.str.45.362:
+	db	"a_c", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.46.363
+_.str.46.363:
+	db	"Kinetic Energy", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.47.364
+_.str.47.364:
+	db	"K = 0.5*m*v^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.48.365
+_.str.48.365:
+	db	"K", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.49.366
+_.str.49.366:
+	db	"Work", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.50.367
+_.str.50.367:
+	db	"W = F*d*cos(theta)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.51.368
+_.str.51.368:
+	db	"W", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.52.369
+_.str.52.369:
+	db	"d", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.53.370
+_.str.53.370:
+	db	"theta(rad)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.54.371
+_.str.54.371:
+	db	"Momentum", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.55.372
+_.str.55.372:
+	db	"p = m*v", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.56.373
+_.str.56.373:
+	db	"p", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.57.374
+_.str.57.374:
+	db	"Density", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.60.377
+_.str.60.377:
+	db	"Pressure", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.61.378
+_.str.61.378:
+	db	"P = F/A", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.62.379
+_.str.62.379:
+	db	"P", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.63.380
+_.str.63.380:
+	db	"Hydrostatic Pressure", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.64.381
+_.str.64.381:
+	db	"P = P0 + rho*g*h", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.65.382
+_.str.65.382:
+	db	"P0", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.66.383
+_.str.66.383:
+	db	"g", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.67.384
+_.str.67.384:
+	db	"Buoyant Force", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.68.385
+_.str.68.385:
+	db	"F_b = rho*V*g", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.69.386
+_.str.69.386:
+	db	"F_b", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.70.387
+_.str.70.387:
+	db	"Continuity Equation", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.71.388
+_.str.71.388:
+	db	"A1*v1 = A2*v2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.72.389
+_.str.72.389:
+	db	"A1", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.73.390
+_.str.73.390:
+	db	"v1", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.74.391
+_.str.74.391:
+	db	"A2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.75.392
+_.str.75.392:
+	db	"v2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.76.393
+_.str.76.393:
+	db	"Angular Speed", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.79.396
+_.str.79.396:
+	db	"omega0", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.81.398
+_.str.81.398:
+	db	"Torque", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.82.399
+_.str.82.399:
+	db	"tau = r*F*sin(theta)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.84.401
+_.str.84.401:
+	db	"Rotational Kinetic Energy", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.85.402
+_.str.85.402:
+	db	"K = 0.5*I*omega^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.86.403
+_.str.86.403:
+	db	"I", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.87.404
+_.str.87.404:
+	db	"Angular Momentum", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.88.405
+_.str.88.405:
+	db	"L = I*omega", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.89.406
+_.str.89.406:
+	db	"L", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.90.407
+_.str.90.407:
+	db	"Period/Frequency", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.91.408
+_.str.91.408:
+	db	"T = 1/f", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.92.409
+_.str.92.409:
+	db	"T", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.93.410
+_.str.93.410:
+	db	"f", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.94.411
+_.str.94.411:
+	db	"Mass-Spring Period", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.95.412
+_.str.95.412:
+	db	"T_s = 2*pi*sqrt(m/k)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.96.413
+_.str.96.413:
+	db	"T_s", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.97.414
+_.str.97.414:
+	db	"k", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.98.415
+_.str.98.415:
+	db	"Pendulum Period", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.99.416
+_.str.99.416:
+	db	"T_p = 2*pi*sqrt(l/g)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.100.417
+_.str.100.417:
+	db	"T_p", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.101.419
+_.str.101.419:
+	db	"Coulomb Force", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.102.420
+_.str.102.420:
+	db	"F = k*|q1*q2|/r^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.103.421
+_.str.103.421:
+	db	"q1", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.104.422
+_.str.104.422:
+	db	"q2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.105.423
+_.str.105.423:
+	db	"Electric Field", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.106.424
+_.str.106.424:
+	db	"E = F/q", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.107.425
+_.str.107.425:
+	db	"E", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.109.427
+_.str.109.427:
+	db	"Electric Potential Energy", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.110.428
+_.str.110.428:
+	db	"U = k*q1*q2/r", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.111.429
+_.str.111.429:
+	db	"U", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.112.430
+_.str.112.430:
+	db	"Capacitance", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.113.431
+_.str.113.431:
+	db	"C = Q/DeltaV", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.115.433
+_.str.115.433:
+	db	"DeltaV", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.116.434
+_.str.116.434:
+	db	"Parallel Plate Capacitance", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.117.435
+_.str.117.435:
+	db	"C = kappa*eps0*A/d", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.118.436
+_.str.118.436:
+	db	"kappa", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.119.437
+_.str.119.437:
+	db	"Current", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.120.438
+_.str.120.438:
+	db	"I = Deltaq/Deltat", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.121.439
+_.str.121.439:
+	db	"Deltaq", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.122.440
+_.str.122.440:
+	db	"Deltat", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.123.441
+_.str.123.441:
+	db	"Resistance", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.124.442
+_.str.124.442:
+	db	"R = rho*l/A", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.125.443
+_.str.125.443:
+	db	"R", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.126.444
+_.str.126.444:
+	db	"Power", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.127.445
+_.str.127.445:
+	db	"P = I*DeltaV", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.128.446
+_.str.128.446:
+	db	"Ohm's Law", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.129.447
+_.str.129.447:
+	db	"I = DeltaV/R", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.130.448
+_.str.130.448:
+	db	"RC Time Constant", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.131.449
+_.str.131.449:
+	db	"tau = R*C", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.132.450
+_.str.132.450:
+	db	"Field from Wire", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.133.451
+_.str.133.451:
+	db	"B = mu0*I/(2*pi*r)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.134.452
+_.str.134.452:
+	db	"B", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.135.453
+_.str.135.453:
+	db	"Magnetic Force on Charge", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.136.454
+_.str.136.454:
+	db	"F_B = q*v*B*sin(theta)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.137.455
+_.str.137.455:
+	db	"F_B", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.138.456
+_.str.138.456:
+	db	"Magnetic Flux", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.139.457
+_.str.139.457:
+	db	"Phi = B*A*cos(theta)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.141.459
+_.str.141.459:
+	db	"Faraday's Law", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.142.460
+_.str.142.460:
+	db	"emf = |DeltaPhi|/Deltat", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.143.461
+_.str.143.461:
+	db	"emf", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.144.462
+_.str.144.462:
+	db	"DeltaPhi", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.145.463
+_.str.145.463:
+	db	"Motional emf", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.146.464
+_.str.146.464:
+	db	"emf = B*l*v", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.147.466
+_.str.147.466:
+	db	"Ideal Gas Law", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.148.467
+_.str.148.467:
+	db	"P*V = n*R*T", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.149.468
+_.str.149.468:
+	db	"n", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.150.469
+_.str.150.469:
+	db	"Internal Energy", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.151.470
+_.str.151.470:
+	db	"U = 1.5*n*R*T", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.152.471
+_.str.152.471:
+	db	"Conduction Rate", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.153.472
+_.str.153.472:
+	db	"Qdot = k*A*DeltaT/L", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.154.473
+_.str.154.473:
+	db	"Qdot", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.155.474
+_.str.155.474:
+	db	"DeltaT", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.156.475
+_.str.156.475:
+	db	"First Law", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.157.476
+_.str.157.476:
+	db	"DeltaU = Q + W", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.158.477
+_.str.158.477:
+	db	"DeltaU", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.159.478
+_.str.159.478:
+	db	"Specific Heat", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.160.479
+_.str.160.479:
+	db	"Q = m*c*DeltaT", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.161.480
+_.str.161.480:
+	db	"Particle Kinetic Energy", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.162.481
+_.str.162.481:
+	db	"K_avg = 1.5*k_B*T", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.163.482
+_.str.163.482:
+	db	"K_avg", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.164.484
+_.str.164.484:
+	db	"Wave Speed", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.165.485
+_.str.165.485:
+	db	"lambda = v/f", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.167.487
+_.str.167.487:
+	db	"Index of Refraction", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.168.488
+_.str.168.488:
+	db	"n = c/v", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.169.489
+_.str.169.489:
+	db	"Thin Lens/Mirror", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.170.490
+_.str.170.490:
+	db	"1/si + 1/so = 1/f", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.171.491
+_.str.171.491:
+	db	"si", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.172.492
+_.str.172.492:
+	db	"so", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.173.493
+_.str.173.493:
+	db	"Magnification", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.174.494
+_.str.174.494:
+	db	"M = -si/so", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.175.495
+_.str.175.495:
+	db	"M", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.176.496
+_.str.176.496:
+	db	"Diffraction", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.177.497
+_.str.177.497:
+	db	"d*sin(theta) = m*lambda", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.178.498
+_.str.178.498:
+	db	"String Wave Speed", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.179.499
+_.str.179.499:
+	db	"v = sqrt(F_T/mu)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.180.500
+_.str.180.500:
+	db	"F_T", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.182.502
+_.str.182.502:
+	db	"Beat Frequency", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.183.503
+_.str.183.503:
+	db	"f_beat = |f1-f2|", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.184.504
+_.str.184.504:
+	db	"f_beat", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.185.505
+_.str.185.505:
+	db	"f1", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.186.506
+_.str.186.506:
+	db	"f2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.187.508
+_.str.187.508:
+	db	"Photon Energy", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.188.509
+_.str.188.509:
+	db	"E = h*f", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.189.510
+_.str.189.510:
+	db	"de Broglie Wavelength", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.191.512
+_.str.191.512:
+	db	"Wien's Law", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.192.513
+_.str.192.513:
+	db	"lambda_max = b/T", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.193.514
+_.str.193.514:
+	db	"lambda_max", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.194.515
+_.str.194.515:
+	db	"Stefan-Boltzmann", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.195.516
+_.str.195.516:
+	db	"P = A*sigma*T^4", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.196.517
+_.str.196.517:
+	db	"Photoelectric Effect", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.197.518
+_.str.197.518:
+	db	"K_max = h*f - phi", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.198.519
+_.str.198.519:
+	db	"K_max", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.200.521
+_.str.200.521:
+	db	"Mass-Energy", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.201.522
+_.str.201.522:
+	db	"E = m*c^2", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.202.523
+_.str.202.523:
+	db	"Exponential Decay", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.203.524
+_.str.203.524:
+	db	"N = N0*e^(-lambda*t)", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.204.525
+_.str.204.525:
+	db	"N", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.205.526
+_.str.205.526:
+	db	"N0", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.206.527
+_.str.206.527:
+	db	"Half-Life Relation", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.207.528
+_.str.207.528:
+	db	"lambda = ln(2)/t_half", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.208.529
+_.str.208.529:
+	db	"t_half", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.209.314
+_.str.209.314:
+	db	"Angles are radians.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.210.315
+_.str.210.315:
+	db	"Solve %s", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.211.316
+_.str.211.316:
+	db	"Choose unknown", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.212.317
+_.str.212.317:
+	db	"%s (q-cancel): ", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.213.318
+_.str.213.318:
+	db	"Could not solve.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.214.322
+_.str.214.322:
+	db	"Check values/domain.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.215.319
+_.str.215.319:
+	db	"%s = %.10g", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.216.321
+_.str.216.321:
+	db	"= %.10g deg", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.567
+_.str.567:
+	db	"Press any key...", 0
+
+	section	.rodata,"a",@progbits
+	private	_ui_symbol_debug_viewer.debug_menu
+_ui_symbol_debug_viewer.debug_menu:
+	dl	_.str.1.600
+	dl	_.str.2.601
+	dl	_.str.3.602
+
+	section	.rodata,"a",@progbits
+	private	_.str.1.600
+_.str.1.600:
+	db	"Sample conversions", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.2.601
+_.str.2.601:
+	db	"Symbol byte browser", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.3.602
+_.str.3.602:
+	db	"Custom text test", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.4.570
+_.str.4.570:
+	db	"Symbol Debug", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.5.603
+_.str.5.603:
+	db	"Invalid integer.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.6.604
+_.str.6.604:
+	db	"Out of range.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.7.582
+_.str.7.582:
+	db	"q", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.8.583
+_.str.8.583:
+	db	"Q", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.9.607
+_.str.9.607:
+	db	"Invalid number.", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.10.594
+_.str.10.594:
+	db	"%-26.26s", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.11.595
+_.str.11.595:
+	db	"%u/%u", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.12.596
+_.str.12.596:
+	db	"%c%3u:%-20.20s", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.13.597
+_.str.13.597:
+	db	1 dup 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.14.598
+_.str.14.598:
+	db	"ENT select  CLR back", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.15.599
+_.str.15.599:
+	db	"UP/DN move  L/R page", 0
+
+	section	.rodata,"a",@progbits
+	private	_symbol_map
+_symbol_map:
+	dl	_.str.16.534
+	db	91
+	dl	_.str.17.535
+	db	91
+	dl	_.str.18.536
+	db	91
+	dl	_.str.19.537
+	db	190
+	dl	_.str.20.538
+	db	190
+	dl	_.str.21.539
+	db	194
+	dl	_.str.22.540
+	db	194
+	dl	_.str.23.541
+	db	202
+	dl	_.str.24.542
+	db	202
+	dl	_.str.25.543
+	db	187
+	dl	_.str.26.544
+	db	187
+	dl	_.str.27.545
+	db	188
+	dl	_.str.28.546
+	db	188
+	dl	_.str.29.547
+	db	189
+	dl	_.str.30.548
+	db	189
+	dl	_.str.31.549
+	db	199
+	dl	_.str.32.550
+	db	198
+	dl	_.str.33.551
+	db	200
+	dl	_.str.34.552
+	db	200
+	dl	_.str.35.553
+	db	197
+	dl	_.str.36.554
+	db	197
+	dl	_.str.37.555
+	db	201
+	dl	_.str.38.556
+	db	201
+	dl	_.str.39.557
+	db	195
+	dl	_.str.40.558
+	db	195
+	dl	_.str.41.559
+	db	192
+	dl	_.str.42.560
+	db	192
+	dl	_.str.43.561
+	db	192
+	dl	_.str.44.562
+	db	196
+	dl	_.str.45.563
+	db	196
+	dl	_.str.46.564
+	db	196
+
+	section	.rodata,"a",@progbits
+	private	_.str.16.534
+_.str.16.534:
+	db	"theta", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.17.535
+_.str.17.535:
+	db	"Theta", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.18.536
+_.str.18.536:
+	db	"THETA", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.19.537
+_.str.19.537:
+	db	"Delta", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.20.538
+_.str.20.538:
+	db	"delta", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.21.539
+_.str.21.539:
+	db	"lambda", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.22.540
+_.str.22.540:
+	db	"Lambda", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.23.541
+_.str.23.541:
+	db	"omega", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.24.542
+_.str.24.542:
+	db	"Omega", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.25.543
+_.str.25.543:
+	db	"alpha", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.26.544
+_.str.26.544:
+	db	"Alpha", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.27.545
+_.str.27.545:
+	db	"beta", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.28.546
+_.str.28.546:
+	db	"Beta", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.29.547
+_.str.29.547:
+	db	"gamma", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.30.548
+_.str.30.548:
+	db	"Gamma", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.31.549
+_.str.31.549:
+	db	"sigma", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.32.550
+_.str.32.550:
+	db	"Sigma", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.33.551
+_.str.33.551:
+	db	"tau", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.34.552
+_.str.34.552:
+	db	"Tau", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.35.553
+_.str.35.553:
+	db	"rho", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.36.554
+_.str.36.554:
+	db	"Rho", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.37.555
+_.str.37.555:
+	db	"phi", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.38.556
+_.str.38.556:
+	db	"Phi", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.39.557
+_.str.39.557:
+	db	"mu", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.40.558
+_.str.40.558:
+	db	"Mu", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.41.559
+_.str.41.559:
+	db	"eps", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.42.560
+_.str.42.560:
+	db	"epsilon", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.43.561
+_.str.43.561:
+	db	"Epsilon", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.44.562
+_.str.44.562:
+	db	"pi", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.45.563
+_.str.45.563:
+	db	"Pi", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.46.564
+_.str.46.564:
+	db	"PI", 0
+
+	section	.rodata,"a",@progbits
+	private	_symbol_debug_sample_view.sample_names
+_symbol_debug_sample_view.sample_names:
+	dl	_.str.47.589
+	dl	_.str.48.590
+	dl	_.str.49.591
+	dl	_.str.50.592
+	dl	_.str.51.593
+
+	section	.rodata,"a",@progbits
+	private	_.str.47.589
+_.str.47.589:
+	db	"Faraday delta", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.48.590
+_.str.48.590:
+	db	"Coulomb epsilon+pi", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.49.591
+_.str.49.591:
+	db	"Wave lambda", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.50.592
+_.str.50.592:
+	db	"Angular omega", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.51.593
+_.str.51.593:
+	db	"Density rho", 0
+
+	section	.rodata,"a",@progbits
+	private	_symbol_debug_sample_view.sample_expr
+_symbol_debug_sample_view.sample_expr:
+	dl	_.str.52.584
+	dl	_.str.53.585
+	dl	_.str.54.586
+	dl	_.str.55.587
+	dl	_.str.56.588
+
+	section	.rodata,"a",@progbits
+	private	_.str.52.584
+_.str.52.584:
+	db	"|emf| = |DeltaPhi_B/Deltat|", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.53.585
+_.str.53.585:
+	db	"U_E = (1/(4*pi*eps0))*q1*q2/r", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.54.586
+_.str.54.586:
+	db	"lambda = h/p", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.55.587
+_.str.55.587:
+	db	"omega = omega0 + alpha*t", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.56.588
+_.str.56.588:
+	db	"rho = m/V", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.57.573
+_.str.57.573:
+	db	"Symbol Samples", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.58.574
+_.str.58.574:
+	db	"Input:", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.59.575
+_.str.59.575:
+	db	"Output:", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.60.576
+_.str.60.576:
+	db	"Symbol Byte Browser", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.61.577
+_.str.61.577:
+	db	"Code: 0x%02X", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.62.578
+_.str.62.578:
+	db	"UP/DN +/-1  L/R +/-16", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.63.579
+_.str.63.579:
+	db	"ENT +16   CLR back", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.64.580
+_.str.64.580:
+	db	"Custom Symbol Test", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.65.581
+_.str.65.581:
+	db	"Text (q=back): ", 0
+
+	ident	"clang version 15.0.7 (https://github.com/CE-Programming/llvm-project 31b787336940cbc96d054033c3d843f344507042)"
+	ident	"clang version 15.0.7 (https://github.com/CE-Programming/llvm-project 31b787336940cbc96d054033c3d843f344507042)"
+	ident	"clang version 15.0.7 (https://github.com/CE-Programming/llvm-project 31b787336940cbc96d054033c3d843f344507042)"
+	ident	"clang version 15.0.7 (https://github.com/CE-Programming/llvm-project 31b787336940cbc96d054033c3d843f344507042)"
+	extern	_fabsf
+	extern	_os_FontSelect
+	extern	__fmul
+	extern	__fdiv
+	extern	__imulu
+	extern	__frameset0
+	extern	_log
+	extern	_strstr
+	extern	_isupper
+	extern	_snprintf
+	extern	_os_DrawStatusBar
+	extern	_strlen
+	extern	__setflag
+	extern	__iand
+	extern	_os_GetStringInput
+	extern	__fsub
+	extern	_os_HomeUp
+	extern	_pow
+	extern	__fneg
+	extern	_os_NewLine
+	extern	_cos
+	extern	__Unwind_SjLj_Register
+	extern	_os_PutStrLine
+	extern	__fadd
+	extern	_acos
+	extern	_os_PutStrFull
+	extern	__indcallhl
+	extern	_strcmp
+	extern	_exp
+	extern	_strtod
+	extern	_strtol
+	extern	__fcmp
+	extern	_os_SetCursorPos
+	extern	__ishl
+	extern	_isalpha
+	extern	__frameset
+	extern	_sin
+	extern	_sqrt
+	extern	_os_ClrLCD
+	extern	_os_GetKey
+	extern	__Unwind_SjLj_Unregister
+	extern	_asin
